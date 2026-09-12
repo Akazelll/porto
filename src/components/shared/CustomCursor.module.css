@@ -12,7 +12,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #1d1d1f;
+  background-color: #f5f7fa;
 }
 
 .ring {
@@ -22,11 +22,11 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1.5px solid rgb(0 113 227 / 0.6);
+  border: 1.5px solid rgb(0 229 255 / 0.6);
   transition: background-color 0.2s, border-color 0.2s;
 }
 
 .ringHover {
-  border-color: #0071e3;
-  background-color: rgb(0 113 227 / 0.1);
+  border-color: #00e5ff;
+  background-color: rgb(0 229 255 / 0.12);
 }

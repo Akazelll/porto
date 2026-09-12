@@ -1,15 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* dark: variants stay inert — site is light-only (PRD: palette final) */
+/* inert: no .dark class is ever applied; kept so shadcn dark: utilities stay dead code */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -26,6 +26,10 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-panel-muted: var(--panel-muted);
+  --color-panel-accent: var(--panel-accent);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -33,40 +37,47 @@
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ── Light-only palette (PRD §7, final) ───────────────────────────── */
+/* ── Dark & Bold palette (PRD v2 §8, AA-verified in docs/DESIGN.md §1) ── */
 :root {
   --radius: 0.625rem;
 
-  /* Ivory */
-  --background: #fafaf8;
-  /* Charcoal */
-  --foreground: #1d1d1f;
+  /* cool near-black */
+  --background: #0a0e12;
+  /* off-white */
+  --foreground: #f5f7fa;
 
-  --card: #ffffff;
-  --card-foreground: #1d1d1f;
+  --card: #141920;
+  --card-foreground: #f5f7fa;
 
-  --popover: #ffffff;
-  --popover-foreground: #1d1d1f;
+  --popover: #141920;
+  --popover-foreground: #f5f7fa;
 
-  /* Apple System Blue — interactive elements only, never large blocks */
-  --primary: #0071e3;
-  --primary-foreground: #ffffff;
+  /* Neon Cyan — bold usage allowed, never large filled panels */
+  --primary: #00e5ff;
+  --primary-foreground: #0a0e12;
 
-  --secondary: #f2f2f0;
-  --secondary-foreground: #1d1d1f;
+  /* light hero panel (Creatix-style) — dark text on near-white */
+  --panel: #f2f2f0;
+  --panel-foreground: #101418;
+  --panel-muted: #565e6b;
+  /* cyan-safe dark sibling for accent TEXT on light (AA 4.8:1 on panel) */
+  --panel-accent: #0e7490;
 
-  --muted: #f2f2f0;
-  /* Apple secondary grey — AA on ivory (4.9:1) */
-  --muted-foreground: #6e6e73;
+  --secondary: #1d242e;
+  --secondary-foreground: #f5f7fa;
 
-  --accent: #f2f2f0;
-  --accent-foreground: #1d1d1f;
+  --muted: #1d242e;
+  /* blue-grey — AA on both bg (6.3:1) and card (5.8:1) */
+  --muted-foreground: #8a94a6;
 
-  --destructive: #ff3b30;
+  --accent: #1d242e;
+  --accent-foreground: #f5f7fa;
 
-  --border: color-mix(in srgb, #1d1d1f 10%, transparent);
-  --input: color-mix(in srgb, #1d1d1f 20%, transparent);
-  --ring: color-mix(in srgb, #0071e3 40%, transparent);
+  --destructive: #ff453a;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: rgba(0, 229, 255, 0.45);
 }
 
 /* ── Base ─────────────────────────────────────────────────────────── */
@@ -76,27 +87,24 @@
   }
   body {
     @apply bg-background text-foreground;
-    /* SF Pro on Apple devices, installed fallbacks elsewhere */
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
-      var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-      var(--font-display), var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
   }
 }
 
 /* ── Scrollbar ────────────────────────────────────────────────────── */
 ::-webkit-scrollbar { display: none; }
-html { scrollbar-width: none; }
+html { scrollbar-width: none; scroll-padding-top: 5.5rem; }
 
-/* ── Glass treatment (reusable: cards/panels over ambient backdrops) ─ */
+/* ── Glass treatment (reusable: panels over ambient backdrops) ────── */
 @utility glass {
-  background: color-mix(in srgb, #ffffff 62%, transparent);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  border: 1px solid color-mix(in srgb, #1d1d1f 8%, transparent);
-  box-shadow: 0 8px 32px rgb(29 29 31 / 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 }
 
 /* ── Ambient float (pair with motion-reduce:animate-none) ─────────── */
@@ -105,8 +113,57 @@ html { scrollbar-width: none; }
   50%      { transform: translateY(-16px); }
 }
 
+/* ── Marquee band (duplicate track, shift half) ───────────────────── */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ── Hero entrance — CSS so LCP text paints without waiting for JS ─── */
+@keyframes hero-fade {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes hero-rise {
+  from { transform: translateY(24px); }
+  to   { transform: none; }
+}
+.hero-fade {
+  opacity: 0;
+  animation: hero-fade 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* LCP element (h1): transform-only — always painted, never starts transparent */
+.hero-rise {
+  animation: hero-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade, .hero-rise { animation: none; opacity: 1; }
+}
+
+/* ── Photo treatment: bottom edge blends into background ──────────── */
+@utility photo-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+}
+
 /* ── Custom cursor (html class only set when CustomCursor is active) ─ */
 html.custom-cursor,
 html.custom-cursor * { cursor: none !important; }
 html.custom-cursor input,
 html.custom-cursor textarea { cursor: text !important; }
+
+/* ── Print: site is dark-on-white-text; paper is white, and browsers
+      drop backgrounds/backdrop-filter when printing → force readable. ── */
+@media print {
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: transparent !important;
+    color: #101418 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body { background: #fff !important; }
+  /* fixed pill would repeat every printed page */
+  header { position: static !important; }
+  header > div { position: static !important; transform: none !important; }
+}

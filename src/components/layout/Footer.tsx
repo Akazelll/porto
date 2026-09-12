@@ -19,6 +19,7 @@ export function Footer() {
             href="https://github.com/Akazelll"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub"
             className="rounded-lg border border-border/60 p-2 text-muted-foreground transition hover:border-primary/40 hover:bg-primary/8 hover:text-primary"
           >
             <Github className="h-4 w-4" />
@@ -27,12 +28,14 @@ export function Footer() {
             href="https://www.linkedin.com/in/adamxraga"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="LinkedIn"
             className="rounded-lg border border-border/60 p-2 text-muted-foreground transition hover:border-primary/40 hover:bg-primary/8 hover:text-primary"
           >
             <Linkedin className="h-4 w-4" />
           </Link>
           <Link
             href="mailto:adamxraga@gmail.com"
+            aria-label="Email"
             className="rounded-lg border border-border/60 p-2 text-muted-foreground transition hover:border-primary/40 hover:bg-primary/8 hover:text-primary"
           >
             <Mail className="h-4 w-4" />

@@ -1,31 +1,31 @@
-import type { Metadata } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 import { CustomCursor } from "@/components/shared/CustomCursor";
 
-const fontSans = Inter({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["400", "500"],
+  variable: "--font-geist-sans",
 });
 
-const fontDisplay = Space_Grotesk({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["500", "600", "700"],
-});
-
-const fontMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500"],
+  variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
-  title: "Raga's Portfolio",
+  metadataBase: new URL("https://akazelll.my.id"),
+  title: {
+    default: "Raga's Portfolio",
+    template: "%s — Raga's Portfolio",
+  },
   description: "Full Stack Developer — crafting responsive, performant, and elegant digital products.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0e12",
 };
 
 export default function RootLayout({
@@ -38,9 +38,8 @@ export default function RootLayout({
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          fontSans.variable,
-          fontDisplay.variable,
-          fontMono.variable,
+          geistSans.variable,
+          geistMono.variable,
         )}
       >
         <CustomCursor />

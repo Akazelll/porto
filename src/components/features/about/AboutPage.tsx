@@ -1,5 +1,5 @@
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import ScrollReveal from "@/components/shared/ScrollReveal";
+import { PhotoFrame } from "@/components/shared/PhotoFrame";
 
 const highlights = ["Frontend", "Backend", "Database", "DevOps"];
 
@@ -50,11 +50,13 @@ export function AboutPage() {
           <ScrollReveal delay={0.12}>
             <div className="flex flex-col gap-6">
               {/* profile */}
-              <div className="flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6">
-                <Avatar className="h-20 w-20 border-2 border-primary/20 shadow-md sm:h-24 sm:w-24">
-                  <AvatarImage src="/images/profilepicture.jpg" alt="Adam Raga" />
-                  <AvatarFallback className="font-display text-xl font-semibold text-primary">AR</AvatarFallback>
-                </Avatar>
+              <div className="flex items-center gap-6 rounded-2xl border border-white/10 bg-card p-6">
+                <PhotoFrame
+                  src="/images/profilepicture-about.jpg"
+                  alt="Adam Raga"
+                  sizes="(max-width: 640px) 40vw, 160px"
+                  className="aspect-[3/4] w-32 shrink-0 sm:w-40"
+                />
                 <div>
                   <h3 className="font-display text-xl font-semibold text-foreground">Adam Raga</h3>
                   <p className="mt-0.5 font-mono text-sm text-muted-foreground">Full Stack Web Developer</p>

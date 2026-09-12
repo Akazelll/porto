@@ -1,11 +1,12 @@
 import { AboutPage } from "@/components/features/about/AboutPage";
-import { TechStackSection } from "@/components/features/about/TechStackSection";
+import { SkillsSection } from "@/components/features/skills/SkillsSection";
 import { CertificateSection } from "@/components/features/certificates/CertificateSection";
 import { ContactForm } from "@/components/features/contact/ContactForm";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/features/hero/HeroSection";
 import { Navbar } from "@/components/layout/Navbar";
 import { ProjectPage } from "@/components/features/projects/ProjectPage";
+import { MarqueeBand } from "@/components/shared/MarqueeBand";
 
 // Original (non-fork) public repos on GitHub, refreshed at build + revalidated daily; failed fetch → 10
 async function getPublicRepoCount(): Promise<number> {
@@ -37,8 +38,9 @@ export default async function Home() {
       <main className="flex-grow">
         <HeroSection repoCount={repoCount} />
         <AboutPage />
-        <TechStackSection />
+        <SkillsSection />
         <ProjectPage />
+        <MarqueeBand />
         <CertificateSection />
         <ContactForm />
       </main>
