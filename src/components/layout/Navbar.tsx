@@ -73,8 +73,7 @@ export function Navbar() {
   const leftLinks = navigationItems.filter((i) => ["About", "Skills"].includes(i.name));
   const rightLinks = navigationItems.filter((i) => ["Projects", "Contact"].includes(i.name));
 
-  // responsive: remount LiquidGlass on significant viewport width change so the
-  // library's ResizeObserver + SVG displacement map regenerate at the new size
+  // remount LiquidGlass on significant viewport width change so the SVG displacement map regenerates
   const [vw, setVw] = useState(0);
   useEffect(() => {
     setVw(window.innerWidth);
@@ -180,12 +179,8 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex h-20 justify-center">
-      {/* overLight intentionally NOT passed: keeps the library's two bg-black shadow
-          divs at opacity-0. [&>.glass]:w-full — the library's visible pill is an
-          inline-flex div that shrink-wraps to content; stretching it to the root width
-          aligns blur/border/shadow with the intended 56rem pill. */}
-      {/* key=bucketed vw forces remount only on significant viewport changes (every 100px)
-          → library re-measures + regenerates SVG displacement map at the new size */}
+      {/* overLight intentionally NOT passed: keeps the library's bg-black shadow divs at opacity-0.
+          [&>.glass]:w-full stretches the shrink-wrapped pill so blur/border align with the 56rem frame */}
       <LiquidGlass
         key={Math.round(vw / 100)}
         className="pointer-events-auto w-[min(56rem,calc(100vw-2rem))] [&>div.glass]:!flex [&>div.glass]:!w-full [&>div.glass>div]:!w-full [&>div.glass]:bg-white/10 [&>div.glass]:ring-1 [&>div.glass]:ring-black/10"

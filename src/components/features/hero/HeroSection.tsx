@@ -32,8 +32,7 @@ export function HeroSection({ repoCount }: { repoCount: number | null }) {
           sits on the dark bg), rounded only at the bottom */}
       <div data-adaptive-surface className="relative w-full overflow-hidden rounded-b-[2.5rem] bg-panel px-6 pb-10 pt-24 text-panel-foreground sm:px-10 lg:px-16">
         <div className="relative mx-auto w-full max-w-7xl">
-        {/* centered headline with sparkles */}
-        <div className="relative mx-auto max-w-3xl text-center">
+          <div className="relative mx-auto max-w-3xl text-center">
           <div className="hero-fade flex items-center justify-center" style={{ animationDelay: "0.05s" }}>
             <span className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-panel-muted">
               Adam Raga · Full Stack Developer
@@ -47,9 +46,8 @@ export function HeroSection({ repoCount }: { repoCount: number | null }) {
           </h1>
         </div>
 
-        {/* three columns: context | photo + widget | social proof */}
         <div className="relative mt-8 grid items-center gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-10">
-          {/* left — context & CTA */}
+          {/* left: context & CTA */}
           <div className="order-2 flex flex-col items-center gap-6 text-center lg:order-1 lg:items-end lg:pr-8 lg:text-right">
             <p className="hero-fade max-w-sm text-base leading-relaxed text-panel-muted sm:text-lg" style={{ animationDelay: "0.25s" }}>
               From architecture to pixel, I craft responsive, performant digital products with strong attention to UI, UX, and maintainable code.
@@ -67,9 +65,8 @@ export function HeroSection({ repoCount }: { repoCount: number | null }) {
             </div>
           </div>
 
-          {/* center — photo on circle + floating action widget */}
+          {/* center: photo */}
           <div className="relative order-1 mx-auto lg:order-2">
-            {/* light-gray circle backdrop */}
             <div
               aria-hidden
               className="hero-fade absolute left-1/2 top-1/2 -z-10 h-[112%] w-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/5"
@@ -84,7 +81,6 @@ export function HeroSection({ repoCount }: { repoCount: number | null }) {
                 tone="light"
                 className="aspect-[3/4] w-[min(66vw,290px)]"
               />
-              {/* floating action widget over image bottom */}
               <div className="absolute inset-x-0 -bottom-6 z-10 flex flex-col items-center gap-2">
                 <Link href="/projects">
                   <Button size="lg" className="rounded-full bg-primary px-6 font-semibold text-primary-foreground shadow-[0_8px_32px_rgba(14,116,144,0.45)] hover:bg-primary/90">
@@ -103,7 +99,7 @@ export function HeroSection({ repoCount }: { repoCount: number | null }) {
             </div>
           </div>
 
-          {/* right — real repo count (server-fetched, non-fork); hidden if the fetch failed */}
+          {/* right: real repo count (server-fetched, non-fork); hidden if the fetch failed */}
           {repoCount !== null && (
             <div className="hero-fade order-3 flex flex-col items-center gap-3 lg:items-start lg:pl-8" style={{ animationDelay: "0.35s" }}>
               <p className="font-display text-4xl font-bold tracking-tight text-panel-foreground sm:text-5xl">
@@ -116,7 +112,7 @@ export function HeroSection({ repoCount }: { repoCount: number | null }) {
           )}
         </div>
 
-        {/* stat bar — inside the bottom of the card, like the reference */}
+          {/* stat bar sits inside the card bottom */}
         <StatBar repoCount={repoCount} />
         </div>
       </div>

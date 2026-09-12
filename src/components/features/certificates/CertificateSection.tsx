@@ -12,7 +12,7 @@ export function CertificateSection() {
   const reduceMotion = useReducedMotion();
   const carouselRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
-  // auto-scroll yields to pointer hover, touch drag, and keyboard focus
+  // auto-scroll yields to pointer hover, mouse drag, and keyboard focus
   const isPaused = useRef(false);
   const startX = useRef(0);
   const scrollLeftStart = useRef(0);

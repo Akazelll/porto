@@ -9,7 +9,6 @@ export function AboutPage() {
     <section id="about" className="relative py-24 sm:py-32">
       <div className="mx-auto w-full max-w-7xl px-6 lg:px-16">
 
-        {/* section label */}
         <ScrollReveal>
           <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-primary">
             About
@@ -18,7 +17,7 @@ export function AboutPage() {
 
         <div className="mt-10 grid gap-16 lg:grid-cols-2 lg:gap-24">
 
-          {/* left — bio */}
+          {/* left: bio */}
           <ScrollReveal delay={0.05}>
             <div className="space-y-6">
               <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
@@ -32,7 +31,6 @@ export function AboutPage() {
                 Whether it&apos;s a complex backend system or a pixel-perfect UI, I care about the full picture: from database schema to animation curve.
               </p>
 
-              {/* highlight badges */}
               <div className="flex flex-wrap gap-2 pt-2">
                 {highlights.map((item) => (
                   <span
@@ -46,10 +44,9 @@ export function AboutPage() {
             </div>
           </ScrollReveal>
 
-          {/* right — profile card */}
+          {/* right: profile card */}
           <ScrollReveal delay={0.12}>
             <div className="flex flex-col gap-6">
-              {/* profile */}
               <div className="flex items-center gap-6 rounded-2xl border border-white/10 bg-card p-6">
                 <PhotoFrame
                   src="/images/profilepicture-about.jpg"

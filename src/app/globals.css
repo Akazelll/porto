@@ -37,7 +37,7 @@
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ── Dark & Bold palette (PRD v2 §8, AA-verified in docs/DESIGN.md §1) ── */
+/* Dark & Bold palette; AA math verified in docs/DESIGN.md §1 */
 :root {
   --radius: 0.625rem;
 
@@ -80,7 +80,6 @@
   --ring: rgba(0, 229, 255, 0.45);
 }
 
-/* ── Base ─────────────────────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -94,31 +93,15 @@
   }
 }
 
-/* ── Scrollbar ────────────────────────────────────────────────────── */
 ::-webkit-scrollbar { display: none; }
 html { scrollbar-width: none; scroll-padding-top: 5.5rem; }
 
-/* ── Glass treatment (reusable: panels over ambient backdrops) ────── */
-@utility glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-}
-
-/* ── Ambient float (pair with motion-reduce:animate-none) ─────────── */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-16px); }
-}
-
-/* ── Marquee band (duplicate track, shift half) ───────────────────── */
+/* marquee: expects a duplicated track, shifted half */
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }
 
-/* ── Hero entrance — CSS so LCP text paints without waiting for JS ─── */
+/* hero entrance in CSS: LCP text paints without waiting for JS */
 @keyframes hero-fade {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: none; }
@@ -139,20 +122,18 @@ html { scrollbar-width: none; scroll-padding-top: 5.5rem; }
   .hero-fade, .hero-rise { animation: none; opacity: 1; }
 }
 
-/* ── Photo treatment: bottom edge blends into background ──────────── */
 @utility photo-fade {
   -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
 }
 
-/* ── Custom cursor (html class only set when CustomCursor is active) ─ */
+/* .custom-cursor is added to <html> only while CustomCursor is active */
 html.custom-cursor,
 html.custom-cursor * { cursor: none !important; }
 html.custom-cursor input,
 html.custom-cursor textarea { cursor: text !important; }
 
-/* ── Print: site is dark-on-white-text; paper is white, and browsers
-      drop backgrounds/backdrop-filter when printing → force readable. ── */
+/* print: browsers drop backgrounds/backdrop-filter, so force dark-on-white */
 @media print {
   *, *::before, *::after {
     backdrop-filter: none !important;
