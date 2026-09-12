@@ -1,15 +1,14 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 
 const LAYERS = [
-  { label: "Frontend", color: "#0B6E4F", z: 0 },
-  { label: "Backend",  color: "#0B6E4F", z: 1 },
-  { label: "Database", color: "#0B6E4F", z: 2 },
-  { label: "Tools",    color: "#0B6E4F", z: 3 },
+  { label: "Frontend", color: "#0071e3", z: 0 },
+  { label: "Backend",  color: "#0a84ff", z: 1 },
+  { label: "Database", color: "#6e6e73", z: 2 },
+  { label: "Tools",    color: "#1d1d1f", z: 3 },
 ];
 
 const W = 3.2;
@@ -29,18 +28,15 @@ function LayerMesh({ index, progress }: { index: number; progress: number }) {
     edgesRef.current.position.z = meshRef.current.position.z;
   });
 
-  const geo = new THREE.BoxGeometry(W, H, D);
-  const edgesGeo = new THREE.EdgesGeometry(geo);
-
   return (
     <group>
       <mesh ref={meshRef} position={[0, (index - 1.5) * 0.08, 0]}>
         <boxGeometry args={[W, H, D]} />
-        <meshBasicMaterial color="#E8F3EF" transparent opacity={0.06} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#6e6e73" transparent opacity={0.05} side={THREE.DoubleSide} />
       </mesh>
       <lineSegments ref={edgesRef} position={[0, (index - 1.5) * 0.08, 0]}>
         <edgesGeometry args={[new THREE.BoxGeometry(W, H, D)]} />
-        <lineBasicMaterial color="#0B6E4F" transparent opacity={0.7} />
+        <lineBasicMaterial color={LAYERS[index].color} transparent opacity={0.7} />
       </lineSegments>
     </group>
   );

@@ -6,15 +6,36 @@ import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/features/hero/HeroSection";
 import { Navbar } from "@/components/layout/Navbar";
 import { ProjectPage } from "@/components/features/projects/ProjectPage";
-import { PortfolioBackground } from "@/components/layout/PortfolioBackground";
 
-export default function Home() {
+// Original (non-fork) public repos on GitHub, refreshed at build + revalidated daily; failed fetch → 10
+async function getPublicRepoCount(): Promise<number> {
+  const FALLBACK = 10;
+  try {
+    let count = 0;
+    for (let page = 1; page <= 10; page++) {
+      const res = await fetch(
+        `https://api.github.com/users/Akazelll/repos?per_page=100&type=owner&page=${page}`,
+        { next: { revalidate: 86400 } },
+      );
+      if (!res.ok) return FALLBACK;
+      const repos = (await res.json()) as { fork?: boolean }[];
+      count += repos.filter((r) => !r.fork).length;
+      if (repos.length < 100) return count;
+    }
+    return count; // ponytail: caps at 1000 owned repos; upgrade to Link-header follow if ever hit
+  } catch {
+    return FALLBACK;
+  }
+}
+
+export default async function Home() {
+  const repoCount = await getPublicRepoCount();
+
   return (
     <div className="relative flex min-h-screen flex-col bg-background">
-      <PortfolioBackground />
       <Navbar />
       <main className="flex-grow">
-        <HeroSection />
+        <HeroSection repoCount={repoCount} />
         <AboutPage />
         <TechStackSection />
         <ProjectPage />

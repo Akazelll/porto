@@ -10,7 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import ScrollFloat from "@/components/shared/ScrollFloat";
+import ScrollReveal from "@/components/shared/ScrollReveal";
+import { SectionHeading } from "@/components/shared/SectionHeading";
 
 export function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
@@ -36,19 +37,17 @@ export function ContactForm() {
   return (
     <section id="contact" className="py-24 sm:py-32">
       <div className="mx-auto w-full max-w-7xl px-6 lg:px-16">
-        <ScrollFloat>
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-primary">
-            Contact
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Let&apos;s build something together.
-          </h2>
-        </ScrollFloat>
+        <ScrollReveal>
+          <SectionHeading
+            eyebrow="Contact"
+            title="Let's build something together."
+          />
+        </ScrollReveal>
 
         <div className="mt-14 grid gap-16 lg:grid-cols-2">
 
           {/* left — info */}
-          <ScrollFloat delay={0.05}>
+          <ScrollReveal delay={0.05}>
             <div className="space-y-8">
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
                 Have an idea, a collaboration opportunity, or just want to chat? I&apos;m always open to interesting conversations and new projects.
@@ -82,10 +81,10 @@ export function ContactForm() {
                 </Link>
               </div>
             </div>
-          </ScrollFloat>
+          </ScrollReveal>
 
           {/* right — form */}
-          <ScrollFloat delay={0.1}>
+          <ScrollReveal delay={0.1}>
             <form ref={form} onSubmit={sendEmail} className="space-y-5">
               <div className="grid gap-1.5">
                 <Label htmlFor="user_name" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Name</Label>
@@ -124,7 +123,7 @@ export function ContactForm() {
                 Send Message
               </Button>
             </form>
-          </ScrollFloat>
+          </ScrollReveal>
 
         </div>
       </div>

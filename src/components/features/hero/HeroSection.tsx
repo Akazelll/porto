@@ -1,55 +1,35 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Github, Linkedin, Mail, ArrowDown } from "lucide-react";
 import Link from "next/link";
-import { useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-
-const HeroScene3D = dynamic(() => import("./HeroScene3D"), {
-  ssr: false,
-  loading: () => null,
-});
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.65, ease: "easeOut", delay },
+  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1], delay },
 });
 
-export function HeroSection() {
+export function HeroSection({ repoCount }: { repoCount: number }) {
   const reduceMotion = useReducedMotion();
-  const [isMd, setIsMd] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    setIsMd(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setIsMd(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
 
   return (
     <section
       id="home"
       className="relative isolate flex min-h-screen items-center overflow-hidden px-6 pb-20 pt-24 sm:px-10 sm:pt-28 lg:px-16"
     >
-      {/* subtle top gradient */}
-      <div className="absolute inset-0 -z-20 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
+      {/* gradient mesh — soft blue blobs + one neutral, CSS only, slow drift */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(60%_45%_at_75%_12%,rgba(0,113,227,0.05),transparent_70%)]" />
+        <div className="absolute -right-[8%] top-[6%] h-[420px] w-[420px] rounded-full bg-[#0071e3]/15 blur-[110px] motion-safe:animate-[float_16s_ease-in-out_infinite] motion-reduce:animate-none" />
+        <div className="absolute right-[16%] top-[40%] h-[320px] w-[320px] rounded-full bg-[#0a84ff]/10 blur-[90px] motion-safe:animate-[float_21s_ease-in-out_infinite_reverse] motion-reduce:animate-none" />
+        <div className="absolute -bottom-[8%] right-[2%] h-[340px] w-[340px] rounded-full bg-[#6e6e73]/12 blur-[110px] motion-safe:animate-[float_26s_ease-in-out_infinite] motion-reduce:animate-none" />
+      </div>
 
-      {/* 3D scene — only mount when screen is md+, avoids WebGL init inside display:none */}
-      {isMd && !reduceMotion && (
-        <div className="absolute -right-10 top-1/2 -z-10 h-[420px] w-[420px] -translate-y-1/2 opacity-70 lg:-right-4 lg:h-[600px] lg:w-[600px]">
-          <HeroScene3D />
-        </div>
-      )}
-
-      {/* copy — left-aligned, max half viewport width */}
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="max-w-full md:max-w-xl lg:max-w-2xl">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+        <div className="max-w-full md:max-w-xl lg:max-w-none">
 
           {/* badge */}
           <motion.div {...fadeUp(0)}>
@@ -65,7 +45,7 @@ export function HeroSection() {
             className="mt-7 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-7xl"
           >
             Adam Raga
-            <span className="block text-primary">Akazell.</span>
+            <span className="block text-primary">Raga.</span>
           </motion.h1>
 
           {/* tagline */}
@@ -139,6 +119,28 @@ export function HeroSection() {
             </Link>
           </motion.div>
         </div>
+
+        {/* glass stat card — same copy column order on mobile, floating right on lg */}
+        <motion.div {...fadeUp(0.6)} className="w-full max-w-sm justify-self-start lg:justify-self-end lg:max-w-none">
+          <div className="glass rounded-2xl p-6 motion-safe:animate-[float_12s_ease-in-out_infinite] motion-reduce:animate-none">
+            <div className="space-y-5">
+              <div>
+                <p className="font-display text-3xl font-semibold tracking-tight text-foreground">3+</p>
+                <p className="mt-0.5 text-sm font-medium text-foreground">Years Coding</p>
+                <p className="font-mono text-xs text-muted-foreground">since 2023</p>
+              </div>
+              <div className="border-t border-border/60 pt-5">
+                <p className="font-display text-3xl font-semibold tracking-tight text-foreground">{repoCount}+</p>
+                <p className="mt-0.5 text-sm font-medium text-foreground">Projects</p>
+                <p className="font-mono text-xs text-muted-foreground">public repos on GitHub</p>
+              </div>
+              <div className="border-t border-border/60 pt-5">
+                <p className="font-display text-xl font-semibold tracking-tight text-foreground">Full-Stack Developer</p>
+                <p className="mt-0.5 font-mono text-xs text-primary">role focus</p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
 
       {/* scroll indicator */}

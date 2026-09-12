@@ -4,37 +4,31 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { useProjectContext } from "@/context/ProjectContext";
-import { Badge } from "@/components/ui/badge";
+import { projects } from "@/lib/data";
 import { Button } from "@/components/ui/button";
-import ScrollFloat from "@/components/shared/ScrollFloat";
+import ScrollReveal from "@/components/shared/ScrollReveal";
+import { SectionHeading } from "@/components/shared/SectionHeading";
 
 export function ProjectPage() {
-  const { projects, loading } = useProjectContext();
   const [activeId, setActiveId] = useState<number | null>(null);
 
   return (
     <section id="projects" className="py-24 sm:py-32">
       <div className="mx-auto w-full max-w-7xl px-6 lg:px-16">
 
-        <ScrollFloat>
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-primary">Projects</p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Featured work.
-          </h2>
-          <p className="mt-3 max-w-lg text-base text-muted-foreground">
-            A selection of projects I&apos;ve built — click a card to see the stack.
-          </p>
-        </ScrollFloat>
+        <ScrollReveal>
+          <SectionHeading
+            eyebrow="Projects"
+            title="Featured work."
+            lead="A selection of projects I've built — click a card to see the stack."
+          />
+        </ScrollReveal>
 
-        {loading ? (
-          <p className="mt-12 text-center font-mono text-sm text-muted-foreground">Loading…</p>
-        ) : (
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {projects.map((project, i) => {
               const flipped = activeId === project.id;
               return (
-                <ScrollFloat key={project.id} delay={0.04 * i} className="aspect-[4/3.2]">
+                <ScrollReveal key={project.id} delay={0.04 * i} className="aspect-[4/3.2]">
                   <div
                     className="relative h-full cursor-pointer"
                     style={{ perspective: "1000px" }}
@@ -92,11 +86,10 @@ export function ProjectPage() {
                       </div>
                     </div>
                   </div>
-                </ScrollFloat>
+                </ScrollReveal>
               );
             })}
           </div>
-        )}
       </div>
     </section>
   );

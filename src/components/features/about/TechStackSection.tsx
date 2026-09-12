@@ -3,7 +3,8 @@
 import dynamic from "next/dynamic";
 import { useRef, useState, useEffect } from "react";
 import { useReducedMotion } from "framer-motion";
-import ScrollFloat from "@/components/shared/ScrollFloat";
+import ScrollReveal from "@/components/shared/ScrollReveal";
+import { SectionHeading } from "@/components/shared/SectionHeading";
 
 const TechStackScene3D = dynamic(() => import("./TechStackScene3D"), {
   ssr: false,
@@ -21,7 +22,7 @@ const layers = [
   },
   {
     label: "Database",
-    items: ["MySQL", "PostgreSQL", "Firebase", "MongoDB"],
+    items: ["MySQL", "PostgreSQL"],
   },
   {
     label: "Tools",
@@ -50,26 +51,22 @@ export function TechStackSection() {
 
   return (
     <section id="stack" ref={sectionRef} className="relative py-24 sm:py-32">
-      {/* emerald tint bg strip */}
-      <div className="absolute inset-0 -z-10 bg-[oklch(0.950_0.020_162)/0.3] dark:bg-[oklch(0.245_0.030_162)/0.2]" />
+      {/* neutral tint bg strip */}
+      <div className="absolute inset-0 -z-10 bg-secondary/60" />
 
       <div className="mx-auto w-full max-w-7xl px-6 lg:px-16">
-        <ScrollFloat>
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-primary">
-            Tech Stack
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Full-stack, layer by layer.
-          </h2>
-          <p className="mt-3 max-w-lg text-base text-muted-foreground">
-            The architecture diagram below isn&apos;t decorative — it&apos;s how I actually think about building systems.
-          </p>
-        </ScrollFloat>
+        <ScrollReveal>
+          <SectionHeading
+            eyebrow="Tech Stack"
+            title="Full-stack, layer by layer."
+            lead="The architecture diagram below isn't decorative — it's how I actually think about building systems."
+          />
+        </ScrollReveal>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
 
           {/* 3D diagram — hidden on mobile */}
-          <ScrollFloat delay={0.05} className="order-2 lg:order-1">
+          <ScrollReveal delay={0.05} className="order-2 lg:order-1">
             <div className="relative h-[280px] w-full sm:h-[340px]">
               <div className="hidden md:block h-full w-full">
                 {!reduceMotion ? (
@@ -97,12 +94,12 @@ export function TechStackSection() {
                 ))}
               </div>
             </div>
-          </ScrollFloat>
+          </ScrollReveal>
 
           {/* layer list */}
           <div className="order-1 grid gap-4 lg:order-2">
             {layers.map((layer, i) => (
-              <ScrollFloat key={layer.label} delay={0.05 + i * 0.06}>
+              <ScrollReveal key={layer.label} delay={0.05 + i * 0.06}>
                 <div className="group rounded-2xl border border-border/60 bg-card p-5 transition-all hover:border-primary/30 hover:bg-primary/5">
                   <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary">
                     {layer.label}
@@ -118,7 +115,7 @@ export function TechStackSection() {
                     ))}
                   </div>
                 </div>
-              </ScrollFloat>
+              </ScrollReveal>
             ))}
           </div>
 

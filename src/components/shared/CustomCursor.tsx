@@ -1,79 +1,69 @@
 "use client";
 
-import { useEffect, useState, useRef } from 'react';
-import styles from './CustomCursor.module.css';
-
-interface Dot {
-  id: number;
-  x: number;
-  y: number;
-  size: number;
-}
+import { useEffect, useRef, useState } from "react";
+import styles from "./CustomCursor.module.css";
 
 export function CustomCursor() {
-  const [dots, setDots] = useState<Dot[]>([]);
-  const [isPointerFine, setIsPointerFine] = useState(false);
-  const dotId = useRef(0);
-  const lastPos = useRef({ x: 0, y: 0 });
-  const minDistance = 8; // minimum px between dots to avoid overdensity
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(pointer: fine)");
-    setIsPointerFine(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setIsPointerFine(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
+    const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setEnabled(mq.matches && !rm.matches);
+    update();
+    mq.addEventListener("change", update);
+    rm.addEventListener("change", update);
+    return () => {
+      mq.removeEventListener("change", update);
+      rm.removeEventListener("change", update);
+    };
   }, []);
 
   useEffect(() => {
-    if (!isPointerFine) return;
+    if (!enabled) return;
+    document.documentElement.classList.add("custom-cursor");
 
-    const moveCursor = (e: MouseEvent) => {
-      const dx = e.clientX - lastPos.current.x;
-      const dy = e.clientY - lastPos.current.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
+    let mx = innerWidth / 2, my = innerHeight / 2;
+    let rx = mx, ry = my;
+    let hovering = false;
 
-      if (dist < minDistance) return;
-
-      lastPos.current = { x: e.clientX, y: e.clientY };
-
-      const newDot: Dot = {
-        id: dotId.current++,
-        x: e.clientX,
-        y: e.clientY,
-        size: Math.random() * 4 + 4, // 4–8px
-      };
-
-      setDots(prev => [...prev.slice(-24), newDot]); // max 24 dots at once
-
-      setTimeout(() => {
-        setDots(prev => prev.filter(d => d.id !== newDot.id));
-      }, 700);
+    const move = (e: MouseEvent) => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (dotRef.current)
+        dotRef.current.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+      hovering = !!(e.target as HTMLElement).closest?.(
+        "a, button, [role='button'], summary, label"
+      );
+      ringRef.current?.classList.toggle(styles.ringHover, hovering);
     };
 
-    window.addEventListener('mousemove', moveCursor);
-    return () => window.removeEventListener('mousemove', moveCursor);
-  }, [isPointerFine]);
+    let raf = 0;
+    const loop = () => {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      if (ringRef.current)
+        ringRef.current.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%) scale(${hovering ? 1.7 : 1})`;
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
 
-  if (!isPointerFine) return null;
+    window.addEventListener("mousemove", move);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("mousemove", move);
+      document.documentElement.classList.remove("custom-cursor");
+    };
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
-    <>
-      {dots.map((dot, i) => (
-        <div
-          key={dot.id}
-          className={styles.dot}
-          style={{
-            left: `${dot.x}px`,
-            top: `${dot.y}px`,
-            width: `${dot.size}px`,
-            height: `${dot.size}px`,
-            // older dots in the trail are smaller and more transparent
-            opacity: 0.85 - (dots.length - 1 - i) * 0.06,
-            boxShadow: `0 0 ${dot.size * 2}px ${dot.size * 0.8}px oklch(0.425 0.115 162 / 0.35)`,
-          }}
-        />
-      ))}
-    </>
+    <div aria-hidden className={styles.layer}>
+      <div ref={ringRef} className={styles.ring} />
+      <div ref={dotRef} className={styles.dot} />
+    </div>
   );
 }

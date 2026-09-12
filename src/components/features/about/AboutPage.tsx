@@ -1,6 +1,5 @@
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import ScrollFloat from "@/components/shared/ScrollFloat";
+import ScrollReveal from "@/components/shared/ScrollReveal";
 
 const highlights = ["Frontend", "Backend", "Database", "DevOps"];
 
@@ -10,16 +9,16 @@ export function AboutPage() {
       <div className="mx-auto w-full max-w-7xl px-6 lg:px-16">
 
         {/* section label */}
-        <ScrollFloat>
+        <ScrollReveal>
           <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-primary">
             About
           </p>
-        </ScrollFloat>
+        </ScrollReveal>
 
         <div className="mt-10 grid gap-16 lg:grid-cols-2 lg:gap-24">
 
           {/* left — bio */}
-          <ScrollFloat delay={0.05}>
+          <ScrollReveal delay={0.05}>
             <div className="space-y-6">
               <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
                 Passionate developer crafting{" "}
@@ -45,10 +44,10 @@ export function AboutPage() {
                 ))}
               </div>
             </div>
-          </ScrollFloat>
+          </ScrollReveal>
 
           {/* right — profile card */}
-          <ScrollFloat delay={0.12}>
+          <ScrollReveal delay={0.12}>
             <div className="flex flex-col gap-6">
               {/* profile */}
               <div className="flex items-center gap-5 rounded-2xl border border-border/60 bg-card p-6">
@@ -84,7 +83,7 @@ export function AboutPage() {
                 ))}
               </div>
             </div>
-          </ScrollFloat>
+          </ScrollReveal>
         </div>
       </div>
     </section>

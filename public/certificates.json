@@ -3,48 +3,48 @@
     "id": 1,
     "title": "Basic Training for Next Generation",
     "issuer": "DNCC",
-    "image": "/images/sertif1.png"
+    "image": "/images/certificate/sertif1.png"
   },
   {
     "id": 2,
     "title": "Creanovative Tingkat Nasional 2025",
     "issuer": "Universitas Dian Nuswantoro",
-    "image": "/images/sertif2.png"
+    "image": "/images/certificate/sertif2.png"
   },
   {
     "id": 3,
     "title": "IT Competition",
     "issuer": "Universitas Dian Nuswantoro",
-    "image": "/images/sertif3.jpg"
+    "image": "/images/certificate/sertif3.jpg"
   },
   {
     "id": 4,
     "title": "Seminar Bijak Bersosial Media",
     "issuer": "BEM KM Udinus",
-    "image": "/images/sertif4.jpg"
+    "image": "/images/certificate/sertif4.jpg"
   },
   {
     "id": 5,
     "title": "Using AI For Production - The Powerfull Copilot",
     "issuer": "Zyrex",
-    "image": "/images/sertif5.jpg"
+    "image": "/images/certificate/sertif5.jpg"
   },
   {
     "id": 6,
     "title": "Dari Figma ke Browser: Slicing Instan dengan Tailwind",
     "issuer": "IDwebhost",
-    "image": "/images/sertif6.jpg"
+    "image": "/images/certificate/sertif6.jpg"
   },
   {
     "id": 7,
     "title": "Hour of Code Training",
     "issuer": "Ruang Guru",
-    "image": "/images/sertif7.jpg"
+    "image": "/images/certificate/sertif7.jpg"
   },
   {
     "id": 8,
     "title": "Participant At the Genetic Algorithm Seminar",
     "issuer": "Bengkel Koding Academy",
-    "image": "/images/sertif8.png"
+    "image": "/images/certificate/sertif8.png"
   }
 ]

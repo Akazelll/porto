@@ -1,18 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 
-import { useProjectContext, Project } from "@/context/ProjectContext";
+import { getProjectById } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { PortfolioBackground } from "@/components/layout/PortfolioBackground";
-import ScrollFloat from "@/components/shared/ScrollFloat";
+import ScrollReveal from "@/components/shared/ScrollReveal";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -21,31 +19,12 @@ const fadeUp = (delay = 0) => ({
 });
 
 export default function ProjectDetailsPage() {
-  const { getProjectById, loading } = useProjectContext();
   const params = useParams();
   const router = useRouter();
-  const [project, setProject] = useState<Project | null | undefined>(undefined);
-
-  useEffect(() => {
-    if (!loading && params.id) {
-      const projectId = parseInt(params.id as string, 10);
-      setProject(getProjectById(projectId) ?? null);
-    }
-  }, [params.id, getProjectById, loading]);
-
-  /* ── loading ── */
-  if (project === undefined) {
-    return (
-      <div className="flex h-screen items-center justify-center bg-background">
-        <span className="font-mono text-sm text-muted-foreground animate-pulse">
-          Loading project…
-        </span>
-      </div>
-    );
-  }
+  const project = getProjectById(parseInt(params.id as string, 10));
 
   /* ── not found ── */
-  if (project === null) {
+  if (!project) {
     return (
       <div className="flex min-h-screen flex-col bg-background">
         <Navbar />
@@ -73,7 +52,6 @@ export default function ProjectDetailsPage() {
   /* ── main page ── */
   return (
     <div className="relative min-h-screen bg-background">
-      <PortfolioBackground />
       <Navbar />
 
       <main className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-28 lg:px-16">
@@ -173,16 +151,81 @@ export default function ProjectDetailsPage() {
         </div>
 
         {/* description */}
-        <ScrollFloat className="mt-10">
+        <ScrollReveal className="mt-10">
           <div className="rounded-2xl border border-border/60 bg-card p-7 sm:p-9">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
               About this project
             </p>
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-5 whitespace-pre-line text-base leading-relaxed text-muted-foreground sm:text-lg">
               {project.description}
             </p>
           </div>
-        </ScrollFloat>
+        </ScrollReveal>
+
+        {/* role */}
+        <ScrollReveal className="mt-6">
+          <div className="rounded-2xl border border-border/60 bg-card p-7 sm:p-9">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Role
+            </p>
+            <p className="mt-4 text-base font-medium text-foreground sm:text-lg">
+              {project.role}
+            </p>
+          </div>
+        </ScrollReveal>
+
+        {/* project context */}
+        <ScrollReveal className="mt-6">
+          <div className="rounded-2xl border border-border/60 bg-card p-7 sm:p-9">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Project Context
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              {project.context}
+            </p>
+          </div>
+        </ScrollReveal>
+
+        {/* key points */}
+        <ScrollReveal className="mt-6">
+          <div className="rounded-2xl border border-border/60 bg-card p-7 sm:p-9">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Key Points
+            </p>
+            <ul className="mt-4 space-y-2.5">
+              {project.keyPoints.map((point) => (
+                <li key={point} className="flex gap-3 text-base leading-relaxed text-muted-foreground">
+                  <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </ScrollReveal>
+
+        {/* challenge + learning */}
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <ScrollReveal>
+            <div className="h-full rounded-2xl border border-border/60 bg-card p-7 sm:p-9">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                Challenge
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                {project.challenge}
+              </p>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delay={0.05}>
+            <div className="h-full rounded-2xl border border-border/60 bg-card p-7 sm:p-9">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                Learning
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                {project.learning}
+              </p>
+            </div>
+          </ScrollReveal>
+        </div>
 
       </main>
 

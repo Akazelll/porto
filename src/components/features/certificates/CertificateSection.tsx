@@ -1,34 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
-import ScrollFloat from "@/components/shared/ScrollFloat";
-
-interface Certificate {
-  id: number;
-  title: string;
-  issuer: string;
-  image: string;
-}
+import ScrollReveal from "@/components/shared/ScrollReveal";
+import { SectionHeading } from "@/components/shared/SectionHeading";
+import { certificates } from "@/lib/data";
 
 export function CertificateSection() {
-  const [certificates, setCertificates] = useState<Certificate[]>([]);
-  const [loading, setLoading] = useState(true);
+  const allCertificates = [...certificates, ...certificates];
   const carouselRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
   const startX = useRef(0);
   const scrollLeftStart = useRef(0);
   const animationFrameId = useRef<number | null>(null);
-
-  useEffect(() => {
-    fetch("/certificates.json")
-      .then((r) => r.json())
-      .then((data: Certificate[]) => {
-        setCertificates([...data, ...data]);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-  }, []);
 
   const autoScroll = useCallback(() => {
     if (carouselRef.current && !isDragging.current) {
@@ -40,31 +24,21 @@ export function CertificateSection() {
   }, []);
 
   useEffect(() => {
-    if (!loading) animationFrameId.current = requestAnimationFrame(autoScroll);
+    animationFrameId.current = requestAnimationFrame(autoScroll);
     return () => {
       if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
     };
-  }, [autoScroll, loading]);
-
-  if (loading) {
-    return (
-      <section id="certificates" className="py-24 sm:py-32">
-        <p className="text-center font-mono text-sm text-muted-foreground">Loading…</p>
-      </section>
-    );
-  }
+  }, [autoScroll]);
 
   return (
     <section id="certificates" className="py-24 sm:py-32">
       <div className="mx-auto w-full max-w-7xl px-6 lg:px-16">
-        <ScrollFloat>
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-primary">
-            Certificates
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Courses & achievements.
-          </h2>
-        </ScrollFloat>
+        <ScrollReveal>
+          <SectionHeading
+            eyebrow="Certificates"
+            title="Courses & achievements."
+          />
+        </ScrollReveal>
       </div>
 
       {/* full-width carousel */}
@@ -101,7 +75,7 @@ export function CertificateSection() {
         }}
       >
         <div className="flex">
-          {certificates.map((cert, index) => (
+          {allCertificates.map((cert, index) => (
             <div
               key={index}
               className="w-[280px] flex-shrink-0 px-3 sm:w-[340px] lg:w-[400px]"

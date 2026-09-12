@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* dark: variants stay inert — site is light-only (PRD: palette final) */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -9,14 +10,6 @@
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -33,102 +26,47 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --color-emerald-tint: var(--emerald-tint);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ── Light mode (default) ─────────────────────────────────────────── */
+/* ── Light-only palette (PRD §7, final) ───────────────────────────── */
 :root {
   --radius: 0.625rem;
 
-  /* Paper #FAFAF7 */
-  --background: oklch(0.984 0.003 95);
-  /* Ink #15171B */
-  --foreground: oklch(0.122 0.008 264);
+  /* Ivory */
+  --background: #fafaf8;
+  /* Charcoal */
+  --foreground: #1d1d1f;
 
-  --card: oklch(0.984 0.003 95);
-  --card-foreground: oklch(0.122 0.008 264);
+  --card: #ffffff;
+  --card-foreground: #1d1d1f;
 
-  --popover: oklch(0.984 0.003 95);
-  --popover-foreground: oklch(0.122 0.008 264);
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
 
-  /* Emerald #0B6E4F */
-  --primary: oklch(0.425 0.115 162);
-  --primary-foreground: oklch(0.984 0.003 95);
+  /* Apple System Blue — interactive elements only, never large blocks */
+  --primary: #0071e3;
+  --primary-foreground: #ffffff;
 
-  /* Emerald tint #E8F3EF */
-  --emerald-tint: oklch(0.950 0.020 162);
+  --secondary: #f2f2f0;
+  --secondary-foreground: #1d1d1f;
 
-  --secondary: oklch(0.950 0.020 162);
-  --secondary-foreground: oklch(0.425 0.115 162);
+  --muted: #f2f2f0;
+  /* Apple secondary grey — AA on ivory (4.9:1) */
+  --muted-foreground: #6e6e73;
 
-  --muted: oklch(0.958 0.004 95);
-  /* Muted #6B7178 */
-  --muted-foreground: oklch(0.502 0.010 253);
+  --accent: #f2f2f0;
+  --accent-foreground: #1d1d1f;
 
-  --accent: oklch(0.950 0.020 162);
-  --accent-foreground: oklch(0.425 0.115 162);
+  --destructive: #ff3b30;
 
-  --destructive: oklch(0.577 0.245 27.325);
-
-  --border: oklch(0.885 0.006 253);
-  --input: oklch(0.885 0.006 253);
-  --ring: oklch(0.425 0.115 162);
-
-  --sidebar: oklch(0.978 0.003 95);
-  --sidebar-foreground: oklch(0.122 0.008 264);
-  --sidebar-primary: oklch(0.425 0.115 162);
-  --sidebar-primary-foreground: oklch(0.984 0.003 95);
-  --sidebar-accent: oklch(0.950 0.020 162);
-  --sidebar-accent-foreground: oklch(0.425 0.115 162);
-  --sidebar-border: oklch(0.885 0.006 253);
-  --sidebar-ring: oklch(0.425 0.115 162);
-}
-
-/* ── Dark mode ────────────────────────────────────────────────────── */
-.dark {
-  /* Deep ink background */
-  --background: oklch(0.145 0.006 264);
-  --foreground: oklch(0.982 0.003 95);
-
-  --card: oklch(0.185 0.007 264);
-  --card-foreground: oklch(0.982 0.003 95);
-
-  --popover: oklch(0.185 0.007 264);
-  --popover-foreground: oklch(0.982 0.003 95);
-
-  /* Lighter emerald for dark bg */
-  --primary: oklch(0.620 0.130 162);
-  --primary-foreground: oklch(0.145 0.006 264);
-
-  --emerald-tint: oklch(0.245 0.030 162);
-
-  --secondary: oklch(0.245 0.006 264);
-  --secondary-foreground: oklch(0.982 0.003 95);
-
-  --muted: oklch(0.245 0.006 264);
-  --muted-foreground: oklch(0.620 0.010 253);
-
-  --accent: oklch(0.245 0.030 162);
-  --accent-foreground: oklch(0.620 0.130 162);
-
-  --destructive: oklch(0.704 0.191 22.216);
-
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.620 0.130 162);
-
-  --sidebar: oklch(0.185 0.007 264);
-  --sidebar-foreground: oklch(0.982 0.003 95);
-  --sidebar-primary: oklch(0.620 0.130 162);
-  --sidebar-primary-foreground: oklch(0.145 0.006 264);
-  --sidebar-accent: oklch(0.245 0.030 162);
-  --sidebar-accent-foreground: oklch(0.620 0.130 162);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.620 0.130 162);
+  --border: color-mix(in srgb, #1d1d1f 10%, transparent);
+  --input: color-mix(in srgb, #1d1d1f 20%, transparent);
+  --ring: color-mix(in srgb, #0071e3 40%, transparent);
 }
 
 /* ── Base ─────────────────────────────────────────────────────────── */
@@ -138,14 +76,13 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-sans), system-ui, sans-serif;
-  }
-  /* hide default cursor only on pointer-fine (mouse) devices */
-  @media (pointer: fine) {
-    body { cursor: none; }
+    /* SF Pro on Apple devices, installed fallbacks elsewhere */
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+      var(--font-sans), system-ui, sans-serif;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+      var(--font-display), var(--font-sans), system-ui, sans-serif;
   }
 }
 
@@ -153,9 +90,23 @@
 ::-webkit-scrollbar { display: none; }
 html { scrollbar-width: none; }
 
-/* ── Keyframes ────────────────────────────────────────────────────── */
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33%       { transform: translateY(-18px) rotate(2deg); }
-  66%       { transform: translateY(-8px) rotate(-1deg); }
+/* ── Glass treatment (reusable: cards/panels over ambient backdrops) ─ */
+@utility glass {
+  background: color-mix(in srgb, #ffffff 62%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid color-mix(in srgb, #1d1d1f 8%, transparent);
+  box-shadow: 0 8px 32px rgb(29 29 31 / 0.08);
 }
+
+/* ── Ambient float (pair with motion-reduce:animate-none) ─────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-16px); }
+}
+
+/* ── Custom cursor (html class only set when CustomCursor is active) ─ */
+html.custom-cursor,
+html.custom-cursor * { cursor: none !important; }
+html.custom-cursor input,
+html.custom-cursor textarea { cursor: text !important; }

@@ -14,7 +14,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { ThemeToggle } from "@/components/providers/ThemeToggle";
 
 const navigationItems = [
   { name: "About", href: "/#about" },
@@ -70,7 +69,7 @@ export function Navbar() {
           href="/"
           className="font-display text-lg font-semibold tracking-tight text-foreground hover:text-primary transition-colors"
         >
-          Akazell
+          Raga
           <span className="text-primary">.</span>
         </Link>
 
@@ -96,13 +95,8 @@ export function Navbar() {
           })}
         </div>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <ThemeToggle />
-        </div>
-
         {/* mobile */}
         <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="rounded-xl">
@@ -113,7 +107,7 @@ export function Navbar() {
             <SheetContent side="right" className="w-[75%] bg-background/95 backdrop-blur-xl">
               <SheetHeader>
                 <SheetTitle className="font-display text-left text-lg">
-                  Akazell<span className="text-primary">.</span>
+                  Raga<span className="text-primary">.</span>
                 </SheetTitle>
               </SheetHeader>
               <div className="mt-8 grid gap-1">

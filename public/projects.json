@@ -1,47 +1,121 @@
 [
   {
     "id": 1,
-    "title": "Form Recruitment",
-    "description": "A project for HMTI Udinus to streamline the member recruitment process using an efficient online registration system built with PHP and MySQL.",
-    "image": "/images/project1.webp",
-    "technologies": ["PHP", "MySQL", "HTML", "CSS"],
+    "title": "DigiPustaka",
+    "description": "A modern web application to manage a digital library's operations, including book and publisher management, and loan tracking.",
+    "image": "/images/project/project1.png",
+    "technologies": ["Laravel 11", "Tailwind CSS", "MySQL"],
     "liveLink": "#",
-    "repoLink": "https://github.com/Akazelll/FormRecruitment"
+    "repoLink": "https://github.com/Akazelll/DigitalLibrary",
+    "role": "Full-Stack Developer",
+    "context": "A digital library needed to replace manual book-loan record keeping. DigiPustaka manages books, publishers, categories, members, and loan tracking in one Laravel-based app with distinct admin and member experiences.",
+    "keyPoints": [
+      "Role-based dashboards — admin stats and personal reading history for members",
+      "Loan tracking with automatic fine calculation and payment recording",
+      "Book catalog input assisted by a book-cover scanner",
+      "PDF export reports for books, publishers, and users",
+      "Monthly loan trend charts on the admin dashboard"
+    ],
+    "challenge": "Modeling the loan and fine domain correctly — overdue calculation, borrow/return status flow, per-role dashboards — so members never see admin data and totals always reconcile.",
+    "learning": "Laravel conventions (Blade, Eloquent relations, resource controllers, custom middleware), role separation, and generating PDF reports from database statistics."
   },
   {
     "id": 2,
-    "title": "DigiPustaka",
-    "description": "A modern web application to manage a digital library's operations, including book and publisher management, and loan tracking.",
-    "image": "/images/project2.png",
-    "technologies": ["Laravel 11", "Tailwind CSS", "MySQL"],
+    "title": "Kostify",
+    "description": "Kostify is a web-based application designed to streamline the management of boarding houses, locally known as 'kos,' offering a comprehensive solution for property managers to efficiently handle rooms, tenants, and billing. This modern tool, built with Laravel, provides a user-friendly interface for tracking room availability, managing tenant information, and automating the billing process. The central dashboard offers an at-a-glance overview of key statistics, such as room occupancy and outstanding payments, enabling property owners to modernize their operations and stay informed about the state of their business.",
+    "image": "/images/project/project2.png",
+    "technologies": ["Laravel", "ShadCN UI", "Tailwind CSS", "MySQL"],
     "liveLink": "#",
-    "repoLink": "https://github.com/Akazelll/DigitalLibrary"
+    "repoLink": "https://github.com/Akazelll/Kostify",
+    "role": "Full-Stack Developer",
+    "context": "Boarding house (kos) owners typically juggle rooms, tenants, and monthly billing by hand. Kostify digitizes that workflow — room availability, tenant data, and invoices — in a single dashboard for property managers.",
+    "keyPoints": [
+      "Room, tenant, and billing management with payment recording",
+      "Invoice generation per billing item",
+      "Dashboard with room occupancy and outstanding-payment overview",
+      "Owner self-registration and authenticated workflows"
+    ],
+    "challenge": "Designing the billing cycle — partial payments, invoice status, and occupancy statistics — so the owner always sees an accurate outstanding balance without manual tallying.",
+    "learning": "Building a full Laravel application end to end: auth flows, relational schema design, document/invoice handling, and a clean admin UI with Tailwind and shadcn-style components."
   },
   {
     "id": 3,
-    "title": "Portfolio Digital",
-    "description": "Project Portfolio with Next.js, TypeScript, and Tailwind CSS.",
-    "image": "/images/projects3.png",
-    "technologies": ["React", "Node.js", "TypeScript"],
-    "liveLink": "https://portfolio-five-pink-33.vercel.app/",
-    "repoLink": "#"
+    "title": "Agri-Smart",
+    "description": "AgriSmart dikembangkan sebagai solusi Smart Farming untuk meningkatkan produktivitas petani padi. Aplikasi ini mengimplementasikan model Deep Learning (EfficientNet) yang di-deploy menggunakan Python (Flask) untuk mengklasifikasi jenis penyakit daun padi seperti Leaf Blast, Brown Spot, dan Leaf Smut dengan akurasi tinggi.\n\nSisi antarmuka dibangun menggunakan Next.js 15 untuk performa yang cepat dan responsif, terintegrasi dengan Supabase sebagai backend-as-a-service untuk autentikasi pengguna, penyimpanan riwayat diagnosa, dan manajemen data keuangan secara real-time.",
+    "image": "/images/project/project3.png",
+    "technologies": ["React", "Node.js", "NextJS", "Supabase","ShadCN UI","Python","EfficientNet"],
+    "liveLink": "https://www.agri-smart.biz.id/",
+    "repoLink": "https://github.com/Akazelll/AgriSmart",
+    "role": "Frontend Developer — AgriSmart Team",
+    "context": "Rice farmers need fast, reliable disease diagnosis to prevent crop loss. AgriSmart is a smart-farming platform combining AI leaf-disease detection, weather and field monitoring, and farm finance management in one dashboard.",
+    "keyPoints": [
+      "Rice leaf disease detection UI backed by an EfficientNet model served via a Flask API",
+      "Real-time weather data and interactive Leaflet map for field monitoring",
+      "Farm finance module — income/expense with automatic balance and profit estimates",
+      "Supabase-backed authentication and scan history through Next.js Server Actions",
+      "Scan history with confidence scores and treatment recommendations"
+    ],
+    "challenge": "Integrating three different backends — Flask ML API, Supabase, and NextAuth — into a single responsive Next.js UI, with graceful failure states when the ML service is unavailable.",
+    "learning": "End-to-end integration of an AI model into a production web app, Supabase + Server Actions data flow, and proper env separation when deploying to a custom domain (agri-smart.biz.id)."
   },
   {
     "id": 4,
-    "title": "Kostify",
-    "description": "Kostify is a web-based application designed to streamline the management of boarding houses, locally known as 'kos,' offering a comprehensive solution for property managers to efficiently handle rooms, tenants, and billing. This modern tool, built with Laravel, provides a user-friendly interface for tracking room availability, managing tenant information, and automating the billing process. The central dashboard offers an at-a-glance overview of key statistics, such as room occupancy and outstanding payments, enabling property owners to modernize their operations and stay informed about the state of their business.",
-    "image": "/images/project4.png",
-    "technologies": ["Laravel", "ShadCN UI", "Tailwind CSS", "MySQL"],
+    "title": "SIMKATMAWA",
+    "description": "Frontend for SIMKATMAWA UDINUS — the student activity recap system managing submissions (achievements, certificates, recognition), role-based verification, and synchronization queues toward the Kemdikbud system, built with Next.js 16, TanStack Query, and shadcn/ui.",
+    "image": "/images/project/project4.png",
+    "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS", "ShadCN UI", "TanStack Query", "Axios"],
     "liveLink": "#",
-    "repoLink": "https://github.com/Akazelll/Kostify"
+    "repoLink": "https://github.com/Akazelll/fe-simkatmawa",
+    "role": "Frontend Developer",
+    "context": "Universitas Dian Nuswantoro (UDINUS) recapitulates student activities — achievements, certificates, recognition — for reporting to the national SIMKATMAWA system. The frontend serves students, admins, and superadmins across the whole submission-to-verification pipeline.",
+    "keyPoints": [
+      "RBAC with three roles and a permission-driven sidebar & route guards",
+      "Submission verification flow with approval, rejection, and history",
+      "Kemdikbud sync queue monitoring with failed-job visibility",
+      "Real-time in-app notifications over Laravel Reverb WebSocket",
+      "Activity log with PDF export"
+    ],
+    "challenge": "Rendering one codebase for three very different permission sets while keeping client state fresh against a versioned Laravel API — solved with feature-based architecture and TanStack Query.",
+    "learning": "Large-scale Next.js App Router architecture, designing reusable RBAC guards (ProtectedRoute / RoleGuard / PermissionGuard), Axios interceptors for token lifecycle, and real-time WebSocket integration."
   },
   {
     "id": 5,
-    "title": "Agri-Smart",
-    "description": "AgriSmart dikembangkan sebagai solusi Smart Farming untuk meningkatkan produktivitas petani padi. Aplikasi ini mengimplementasikan model Deep Learning (EfficientNet) yang di-deploy menggunakan Python (Flask) untuk mengklasifikasi jenis penyakit daun padi seperti Leaf Blast, Brown Spot, dan Leaf Smut dengan akurasi tinggi.\n\nSisi antarmuka dibangun menggunakan Next.js 15 untuk performa yang cepat dan responsif, terintegrasi dengan Supabase sebagai backend-as-a-service untuk autentikasi pengguna, penyimpanan riwayat diagnosa, dan manajemen data keuangan secara real-time.",
-    "image": "/images/project5.png",
-    "technologies": ["React", "Node.js", "NextJS", "Supabase","ShadCN UI","Python","EfficientNet"],
-    "liveLink": "https://www.agri-smart.biz.id/",
-    "repoLink": "https://github.com/Akazelll/AgriSmart"
+    "title": "SkinCek",
+    "description": "Laravel API backend for SkinCek (Face Skin Predict) — ML-based skin analysis via a HuggingFace-hosted model, doctor verification and chat with freemium quotas, Midtrans subscriptions, an AI skincare assistant, and enterprise hardening ahead of scale.",
+    "image": "/images/project/project5.png",
+    "technologies": ["PHP", "Laravel", "MySQL", "Sanctum", "Spatie", "Midtrans", "Redis"],
+    "liveLink": "#",
+    "repoLink": "https://github.com/Akazelll/be-skincek",
+    "role": "Backend Developer",
+    "context": "SkinCek lets users scan a face photo to analyze skin conditions using machine learning. This project migrated the backend from Supabase (BaaS) to a custom, API-only Laravel service designed with enterprise scale in mind.",
+    "keyPoints": [
+      "Skin scan REST API bridging a YOLOv8 + SVM ML service hosted on HuggingFace via a swappable adapter interface",
+      "Doctor verification workflow and user–doctor chat with a global freemium message quota",
+      "Pro subscriptions via Midtrans with idempotent webhook handling",
+      "\"Aura Skin\" AI skincare assistant (Gemini) with versioned consent, daily quotas, and safety filters",
+      "Enterprise hardening: API versioning, rate limiting, audit trail, and UU PDP compliance (consent, data export, right to erasure)"
+    ],
+    "challenge": "Migrating away from Supabase without breaking the frontend API contract — replacing Postgres RLS with Laravel Policies/middleware, moving to MySQL with a hybrid bigint+UUID key strategy, and keeping the ML service replaceable behind an adapter.",
+    "learning": "Production Laravel API design: Sanctum auth, Spatie permission/media/activity-log, queues and scheduled jobs, real-time broadcasting with Reverb, plus maintaining a PRD document that stays in sync with the implementation."
+  },
+  {
+    "id": 6,
+    "title": "SkinCek (Frontend)",
+    "description": "Web app for early facial skin-condition analysis: livecam or upload scan, prediction history, and skincare recommendations from verified doctors. Built with Next.js + Supabase, backed by a FastAPI ML service (YOLOv8 face detection + SVM classifier) — the frontend that later migrated to the custom Laravel API (project #6).",
+    "image": "/images/project/project6.png",
+    "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "ShadCN UI","Axios"],
+    "liveLink": "https://face-skin-detection-rl8e.vercel.app",
+    "repoLink": "https://github.com/RadityaRevanto/face-skin-detection",
+    "role": "Frontend Developer",
+    "context": "Face Skin Detection is the original SkinCek product: users get a first-glance read on facial skin issues from a photo without visiting a clinic, while doctors publish recommendations and admins verify doctor accounts. The whole flow runs on Next.js with Supabase as BaaS and a self-hosted ML service.",
+    "keyPoints": [
+      "Livecam & image-upload face scanning, cropped via YOLOv8 before classification",
+      "FastAPI ML service with an HOG/LBP/GLCM/Gabor feature-extraction + SVM pipeline",
+      "Three role dashboards (user / doctor / admin) guarded by Next.js middleware",
+      "Supabase Auth, Storage (scan photos & verification documents), and database",
+      "Skincare recommendations matched to the predicted skin-concern class"
+    ],
+    "challenge": "Orchestrating the browser → Next.js API route → FastAPI model → Supabase pipeline: keeping ML class names in sync with the skin_concerns master data so a prediction always resolves to real recommendations, and normalizing severity levels across services.",
+    "learning": "End-to-end web-ML integration — camera capture, FormData API routes, serving pickled sklearn artifacts behind REST — plus designing Supabase RLS policies so each role only touches its own data."
   }
 ]

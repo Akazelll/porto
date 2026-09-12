@@ -1,26 +1,32 @@
-.dot {
+.layer {
   position: fixed;
+  inset: 0;
   z-index: 9999;
   pointer-events: none;
-  border-radius: 50%;
-  background-color: #0B6E4F;
-  transform: translate(-50%, -50%);
-  animation: dot-fade 0.7s ease-out forwards;
 }
 
-@keyframes dot-fade {
-  0% {
-    opacity: 0.85;
-    transform: translate(-50%, -50%) scale(1);
-    filter: blur(0px);
-  }
-  60% {
-    opacity: 0.4;
-    filter: blur(1px);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.2);
-    filter: blur(3px);
-  }
+.dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #1d1d1f;
+}
+
+.ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(0 113 227 / 0.6);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.ringHover {
+  border-color: #0071e3;
+  background-color: rgb(0 113 227 / 0.1);
 }
