@@ -26,7 +26,7 @@ export async function generateMetadata({
     title: project.title,
     description: project.description,
     openGraph: {
-      title: `${project.title} — Raga's Portfolio`,
+      title: `${project.title} · Raga's Portfolio`,
       description: project.description,
       images: [{ url: project.image, alt: project.title }],
     },
@@ -52,7 +52,7 @@ export default async function ProjectDetailPage({
       <main className="mx-auto w-full max-w-6xl flex-grow px-6 py-20 sm:py-28 lg:px-16">
         <Link
           href="/projects"
-          className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground transition hover:text-primary motion-reduce:transition-none"
+          className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground transition hover:text-primary motion-reduce:transition-none"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition group-hover:-translate-x-1 motion-reduce:transition-none" />
           All Projects
@@ -86,7 +86,7 @@ export default async function ProjectDetailPage({
             <div className="sticky top-24 space-y-6">
               {hasLink(project.liveLink) || hasLink(project.repoLink) ? (
                 <div className="rounded-2xl border border-white/10 bg-card p-5">
-                  <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                  <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
                     Links
                   </p>
                   <div className="mt-4 flex flex-col gap-2.5">
@@ -114,7 +114,7 @@ export default async function ProjectDetailPage({
               ) : null}
 
               <div className="rounded-2xl border border-white/10 bg-card p-5">
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
                   Technologies
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -134,7 +134,7 @@ export default async function ProjectDetailPage({
 
         <ScrollReveal className="mt-12">
           <div className="rounded-2xl border border-white/10 bg-card p-7 sm:p-9">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
               The Problem
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -145,7 +145,7 @@ export default async function ProjectDetailPage({
 
         <ScrollReveal className="mt-6">
           <div className="rounded-2xl border border-white/10 bg-card p-7 sm:p-9">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
               What I Built
             </p>
             <ul className="mt-4 space-y-2.5">
@@ -162,7 +162,7 @@ export default async function ProjectDetailPage({
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <ScrollReveal>
             <div className="h-full rounded-2xl border border-white/10 bg-card p-7 sm:p-9">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
                 Challenge
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -172,7 +172,7 @@ export default async function ProjectDetailPage({
           </ScrollReveal>
           <ScrollReveal delay={0.05}>
             <div className="h-full rounded-2xl border border-white/10 bg-card p-7 sm:p-9">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
                 Result & Learning
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -189,7 +189,7 @@ export default async function ProjectDetailPage({
               href={`/projects/${prev.slug}`}
               className="group flex flex-col rounded-2xl border border-white/10 bg-card p-5 transition hover:border-primary/40 motion-reduce:transition-none"
             >
-              <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              <span className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
                 ← Previous
               </span>
               <span className="mt-1 font-display text-lg font-semibold text-foreground transition-colors group-hover:text-primary motion-reduce:transition-none">
@@ -202,7 +202,7 @@ export default async function ProjectDetailPage({
               href={`/projects/${next.slug}`}
               className="group flex flex-col items-end rounded-2xl border border-white/10 bg-card p-5 text-right transition hover:border-primary/40 motion-reduce:transition-none sm:col-start-2 sm:row-start-1"
             >
-              <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              <span className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
                 Next →
               </span>
               <span className="mt-1 font-display text-lg font-semibold text-foreground transition-colors group-hover:text-primary motion-reduce:transition-none">

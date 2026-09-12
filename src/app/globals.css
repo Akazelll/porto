@@ -131,7 +131,7 @@ html { scrollbar-width: none; scroll-padding-top: 5.5rem; }
   opacity: 0;
   animation: hero-fade 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-/* LCP element (h1): transform-only — always painted, never starts transparent */
+/* LCP element (hero photo): transform-only — always painted, never starts transparent */
 .hero-rise {
   animation: hero-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

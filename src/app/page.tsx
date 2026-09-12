@@ -8,9 +8,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { ProjectPage } from "@/components/features/projects/ProjectPage";
 import { MarqueeBand } from "@/components/shared/MarqueeBand";
 
-// Original (non-fork) public repos on GitHub, refreshed at build + revalidated daily; failed fetch → 10
-async function getPublicRepoCount(): Promise<number> {
-  const FALLBACK = 10;
+// Original (non-fork) public repos on GitHub, refreshed at build + revalidated daily; failed fetch → null (stat hidden, never a fake number)
+async function getPublicRepoCount(): Promise<number | null> {
   try {
     let count = 0;
     for (let page = 1; page <= 10; page++) {
@@ -18,14 +17,14 @@ async function getPublicRepoCount(): Promise<number> {
         `https://api.github.com/users/Akazelll/repos?per_page=100&type=owner&page=${page}`,
         { next: { revalidate: 86400 } },
       );
-      if (!res.ok) return FALLBACK;
+      if (!res.ok) return null;
       const repos = (await res.json()) as { fork?: boolean }[];
       count += repos.filter((r) => !r.fork).length;
       if (repos.length < 100) return count;
     }
     return count; // ponytail: caps at 1000 owned repos; upgrade to Link-header follow if ever hit
   } catch {
-    return FALLBACK;
+    return null;
   }
 }
 

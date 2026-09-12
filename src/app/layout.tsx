@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://akazelll.my.id"),
   title: {
     default: "Raga's Portfolio",
-    template: "%s — Raga's Portfolio",
+    template: "%s · Raga's Portfolio",
   },
-  description: "Full Stack Developer — crafting responsive, performant, and elegant digital products.",
+  description: "Raga (Adam Raga), Full Stack Developer: fast, maintainable web apps from database schema to interface.",
 };
 
 export const viewport: Viewport = {

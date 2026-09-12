@@ -16,7 +16,7 @@ export function ProjectPage() {
             <SectionHeading
               eyebrow="Projects"
               title="Featured work."
-              lead="Case studies — the problem, the process, the stack, the result."
+              lead="Case studies: the problem, the process, the stack, the result."
             />
           </ScrollReveal>
           <ScrollReveal delay={0.1}>

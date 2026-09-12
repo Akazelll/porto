@@ -1,5 +1,6 @@
 import ScrollReveal from "@/components/shared/ScrollReveal";
 import { PhotoFrame } from "@/components/shared/PhotoFrame";
+import { projects, certificates } from "@/lib/data";
 
 const highlights = ["Frontend", "Backend", "Database", "DevOps"];
 
@@ -21,15 +22,14 @@ export function AboutPage() {
           <ScrollReveal delay={0.05}>
             <div className="space-y-6">
               <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
-                Passionate developer crafting{" "}
-                <span className="text-primary">thoughtful</span>{" "}
-                digital products.
+                I ship the whole stack: schema, server, interface.{" "}
+                <span className="text-primary">Readable code</span> in between.
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-                I build web applications that balance performance, readability, and refined user experience. My workflow emphasises clean architecture, reusable components, and strong product collaboration.
+                I build web applications that balance performance, readability, and day-to-day usability. My workflow emphasises clean architecture, reusable components, and strong product collaboration.
               </p>
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Whether it&apos;s a complex backend system or a pixel-perfect UI, I care about the full picture — from database schema to animation curve.
+                Whether it&apos;s a complex backend system or a pixel-perfect UI, I care about the full picture: from database schema to animation curve.
               </p>
 
               {/* highlight badges */}
@@ -61,19 +61,19 @@ export function AboutPage() {
                   <h3 className="font-display text-xl font-semibold text-foreground">Adam Raga</h3>
                   <p className="mt-0.5 font-mono text-sm text-muted-foreground">Full Stack Web Developer</p>
                   <div className="mt-3 flex items-center gap-1.5">
-                    <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
+                    <span className="h-2 w-2 rounded-full bg-primary" />
                     <span className="font-mono text-xs text-primary">Available for work</span>
                   </div>
                 </div>
               </div>
 
-              {/* quick stats */}
+              {/* quick stats, each traceable to real data */}
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { label: "Projects shipped", value: "10+" },
-                  { label: "Tech stacks", value: "15+" },
-                  { label: "Years coding", value: "3+" },
-                  { label: "Cups of coffee", value: "∞" },
+                  { label: "Case studies", value: `${projects.length}`, sub: "detailed on this site" },
+                  { label: "Certificates", value: `${certificates.length}`, sub: "listed below" },
+                  { label: "Years coding", value: "3+", sub: "since 2023" },
+                  { label: "Technologies", value: "14", sub: "per Skills section" },
                 ].map((stat) => (
                   <div
                     key={stat.label}
@@ -81,6 +81,7 @@ export function AboutPage() {
                   >
                     <p className="font-display text-3xl font-semibold text-primary">{stat.value}</p>
                     <p className="mt-1 font-mono text-xs text-muted-foreground">{stat.label}</p>
+                    <p className="mt-0.5 text-[11px] leading-tight text-muted-foreground">{stat.sub}</p>
                   </div>
                 ))}
               </div>

@@ -7,7 +7,7 @@ import { projects } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Selected web, ML, and systems projects by Adam Raga — full-stack case studies.",
+  description: "Selected web, ML, and systems projects by Adam Raga: full-stack case studies.",
 };
 
 export default function ProjectsPage() {

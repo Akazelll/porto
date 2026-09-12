@@ -66,7 +66,7 @@ export function SkillsSection() {
                 <span className="text-primary">layer by layer.</span>
               </>
             }
-            lead="Hover a row — the architecture model mirrors it. Drag the model to explore it your own way."
+            lead="Hover a row: the architecture model mirrors it. Drag the model to explore it your own way."
           />
         </ScrollReveal>
 
@@ -82,7 +82,7 @@ export function SkillsSection() {
                   onFocus={() => setActive(i)}
                   onBlur={() => setActive(null)}
                   aria-pressed={active === i}
-                  className="w-full border-t border-white/10 py-6 text-left last:border-b focus-visible:outline-none"
+                  className="w-full border-t border-white/10 py-6 text-left last:border-b focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60"
                 >
                   <div className="flex items-baseline gap-5">
                     <span
@@ -132,7 +132,7 @@ export function SkillsSection() {
                   {layers.map((l) => (
                     <div
                       key={l.label}
-                      className="w-full max-w-[260px] rounded-lg border border-primary/30 bg-primary/5 px-4 py-2 text-center font-mono text-xs font-medium uppercase tracking-widest text-primary"
+                      className="w-full max-w-[260px] rounded-lg border border-primary/30 bg-primary/5 px-4 py-2 text-center font-mono text-xs font-medium uppercase tracking-[0.15em] text-primary"
                     >
                       {l.label}
                     </div>

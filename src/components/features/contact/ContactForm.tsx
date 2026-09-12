@@ -40,7 +40,7 @@ export function ContactForm() {
         <ScrollReveal>
           <SectionHeading
             eyebrow="Contact"
-            title="Let's build something together."
+            title="Tell me what you're building."
           />
         </ScrollReveal>
 
@@ -87,7 +87,7 @@ export function ContactForm() {
           <ScrollReveal delay={0.1}>
             <form ref={form} onSubmit={sendEmail} className="space-y-5">
               <div className="grid gap-1.5">
-                <Label htmlFor="user_name" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Name</Label>
+                <Label htmlFor="user_name" className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">Name</Label>
                 <Input
                   id="user_name"
                   name="user_name"
@@ -96,7 +96,7 @@ export function ContactForm() {
                 />
               </div>
               <div className="grid gap-1.5">
-                <Label htmlFor="user_email" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Email</Label>
+                <Label htmlFor="user_email" className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">Email</Label>
                 <Input
                   id="user_email"
                   type="email"
@@ -106,7 +106,7 @@ export function ContactForm() {
                 />
               </div>
               <div className="grid gap-1.5">
-                <Label htmlFor="message" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Message</Label>
+                <Label htmlFor="message" className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">Message</Label>
                 <Textarea
                   id="message"
                   name="message"

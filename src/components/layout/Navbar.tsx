@@ -154,7 +154,7 @@ export function Navbar() {
               <Menu className="h-5 w-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[75%] bg-[#0a0e12]/95 backdrop-blur-xl">
+          <SheetContent side="right" className="w-[75%] bg-[#0a0e12]">
             <SheetHeader>
               <SheetTitle className="font-display text-left text-lg text-white">
                 Raga<span className="text-primary">.</span>

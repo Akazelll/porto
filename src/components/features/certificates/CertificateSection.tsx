@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import ScrollReveal from "@/components/shared/ScrollReveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
@@ -8,14 +9,17 @@ import { certificates } from "@/lib/data";
 
 export function CertificateSection() {
   const allCertificates = [...certificates, ...certificates];
+  const reduceMotion = useReducedMotion();
   const carouselRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
+  // auto-scroll yields to pointer hover, touch drag, and keyboard focus
+  const isPaused = useRef(false);
   const startX = useRef(0);
   const scrollLeftStart = useRef(0);
   const animationFrameId = useRef<number | null>(null);
 
   const autoScroll = useCallback(() => {
-    if (carouselRef.current && !isDragging.current) {
+    if (carouselRef.current && !isDragging.current && !isPaused.current) {
       const { scrollLeft, scrollWidth } = carouselRef.current;
       carouselRef.current.scrollLeft =
         scrollLeft >= scrollWidth / 2 ? 0 : scrollLeft + 0.7;
@@ -24,11 +28,12 @@ export function CertificateSection() {
   }, []);
 
   useEffect(() => {
+    if (reduceMotion) return; // reduced motion: static scroller, drag/wheel/keys only
     animationFrameId.current = requestAnimationFrame(autoScroll);
     return () => {
       if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
     };
-  }, [autoScroll]);
+  }, [autoScroll, reduceMotion]);
 
   return (
     <section id="certificates" className="py-24 sm:py-32">
@@ -44,7 +49,13 @@ export function CertificateSection() {
       {/* full-width carousel */}
       <div
         ref={carouselRef}
-        className="mt-12 cursor-grab overflow-x-hidden active:cursor-grabbing"
+        role="region"
+        aria-label="Certificates carousel"
+        tabIndex={0}
+        className="mt-12 cursor-grab overflow-x-auto active:cursor-grabbing [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/50"
+        onMouseEnter={() => (isPaused.current = true)}
+        onFocus={() => (isPaused.current = true)}
+        onBlur={() => (isPaused.current = false)}
         onMouseDown={(e) => {
           if (!carouselRef.current) return;
           isDragging.current = true;
@@ -52,24 +63,14 @@ export function CertificateSection() {
           scrollLeftStart.current = carouselRef.current.scrollLeft;
         }}
         onMouseUp={() => (isDragging.current = false)}
-        onMouseLeave={() => (isDragging.current = false)}
+        onMouseLeave={() => {
+          isDragging.current = false;
+          isPaused.current = false;
+        }}
         onMouseMove={(e) => {
           if (!isDragging.current || !carouselRef.current) return;
           e.preventDefault();
           const x = e.pageX - carouselRef.current.offsetLeft;
-          carouselRef.current.scrollLeft =
-            scrollLeftStart.current - (x - startX.current) * 2;
-        }}
-        onTouchStart={(e) => {
-          if (!carouselRef.current) return;
-          isDragging.current = true;
-          startX.current = e.touches[0].pageX - carouselRef.current.offsetLeft;
-          scrollLeftStart.current = carouselRef.current.scrollLeft;
-        }}
-        onTouchEnd={() => (isDragging.current = false)}
-        onTouchMove={(e) => {
-          if (!isDragging.current || !carouselRef.current) return;
-          const x = e.touches[0].pageX - carouselRef.current.offsetLeft;
           carouselRef.current.scrollLeft =
             scrollLeftStart.current - (x - startX.current) * 2;
         }}
