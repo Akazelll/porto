@@ -101,21 +101,23 @@
   {
     "id": 6,
     "title": "SkinCek (Frontend)",
-    "description": "Web app for early facial skin-condition analysis: livecam or upload scan, prediction history, and skincare recommendations from verified doctors. Built with Next.js + Supabase, backed by a FastAPI ML service (YOLOv8 face detection + SVM classifier), the frontend that later migrated to the custom Laravel API.",
+    "description": "Web app for early facial skin-condition analysis: livecam or upload scan with in-browser face cropping, prediction history with per-scan accuracy feedback, doctor chat and consultations, an AI skincare assistant, and Midtrans subscriptions. SPA on Next.js 16 over the SkinCek Laravel API.",
     "image": "/images/project/project6.png",
-    "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "ShadCN UI","Axios"],
+    "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS", "ShadCN UI", "TanStack Query", "Axios", "Laravel Echo", "face-api.js"],
     "liveLink": "https://face-skin-detection-rl8e.vercel.app",
     "repoLink": "https://github.com/RadityaRevanto/face-skin-detection",
     "role": "Frontend Developer",
-    "context": "Face Skin Detection is the original SkinCek product: users get a first-glance read on facial skin issues from a photo without visiting a clinic, while doctors publish recommendations and admins verify doctor accounts. The whole flow runs on Next.js with Supabase as BaaS and a self-hosted ML service.",
+    "context": "SkinCek gives users a first-glance read on facial skin issues from a photo without visiting a clinic, while verified doctors publish recommendations and admins approve doctor accounts. This is the app that grew out of the original Supabase + FastAPI prototype and now consumes the team's versioned Laravel API as a pure client-side SPA.",
     "keyPoints": [
-      "Livecam & image-upload face scanning, cropped via YOLOv8 before classification",
-      "FastAPI ML service with an HOG/LBP/GLCM/Gabor feature-extraction + SVM pipeline",
-      "Three role dashboards (user / doctor / admin) guarded by Next.js middleware",
-      "Supabase Auth, Storage (scan photos & verification documents), and database",
-      "Skincare recommendations matched to the predicted skin-concern class"
+      "Livecam scan with browser-side face detection and crop (face-api.js TinyFaceDetector + landmarks, countdown capture); upload path posts the original image",
+      "Typed service layer per feature (TanStack Query + Axios) against the Laravel API, with Sanctum bearer tokens and result types kept identical to backend resources",
+      "Real-time notifications over Laravel Echo / Reverb private user channel, authed with the same Sanctum token, plus device-token registration for push",
+      "Three role areas (user, doctor, admin) as App Router groups behind a client ProtectedRoute and a doctor verification gate",
+      "Doctor workspace: skincare product and recommendation CRUD, skin-concern and skin-type master data, consultation queue; admin area adds user/doctor management, verification review, and an activity log",
+      "Scan history shows confidence, per-class probabilities, severity score/level, treatment and product recommendations, and an accuracy feedback button per scan",
+      "Google OAuth sign-in, email verification and password reset, plus a Midtrans subscription checkout gating the AI assistant"
     ],
-    "challenge": "Orchestrating the browser → Next.js API route → FastAPI model → Supabase pipeline: keeping ML class names in sync with the skin_concerns master data so a prediction always resolves to real recommendations, and normalizing severity levels across services.",
-    "learning": "End-to-end web-ML integration (camera capture, FormData API routes, serving pickled sklearn artifacts behind REST) plus designing Supabase RLS policies so each role only touches its own data."
+    "challenge": "Driving a fully client-side app from a versioned Laravel API: keeping the Sanctum token shared between REST calls and Echo's /broadcasting/auth, holding unverified doctors out of their dashboard without a server-side middleware layer, and matching ML class names and severity levels to the skin-concern master data so every prediction resolves to real recommendations.",
+    "learning": "Feature-based architecture in a large Next.js 16 App Router codebase (services + query hooks per domain), maintaining API contracts in lockstep with a Laravel backend, real-time broadcasting with Reverb, and Google OAuth plus Midtrans payment integration after dropping Supabase."
   }
 ]

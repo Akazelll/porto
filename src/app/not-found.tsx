@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <div className="relative flex min-h-screen flex-col bg-background">
       <Navbar />
-      <main className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-24 text-center">
+      <main id="main" tabIndex={-1} className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-24 text-center">
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">404</p>
         <h1 className="font-display text-5xl font-bold tracking-tight text-foreground sm:text-7xl">
           Lost in the stack.

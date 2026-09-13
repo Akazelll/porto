@@ -30,3 +30,8 @@
   border-color: #00e5ff;
   background-color: rgb(0 229 255 / 0.12);
 }
+
+/* over light surfaces ([data-adaptive-surface]): invert to dark ink */
+.layerDark .dot { background-color: #101418; }
+.layerDark .ring { border-color: rgb(16 20 24 / 0.45); }
+.layerDark .ringHover { border-color: #0e7490; background-color: rgb(14 116 144 / 0.12); }

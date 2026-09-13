@@ -49,7 +49,7 @@ export default async function ProjectDetailPage({
   return (
     <div className="relative flex min-h-screen flex-col bg-background">
       <Navbar />
-      <main className="mx-auto w-full max-w-6xl flex-grow px-6 py-20 sm:py-28 lg:px-16">
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-grow px-6 py-20 sm:py-28 lg:px-16">
         <Link
           href="/projects"
           className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground transition hover:text-primary motion-reduce:transition-none"

@@ -6,6 +6,7 @@ import styles from "./CustomCursor.module.css";
 export function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -34,10 +35,15 @@ export function CustomCursor() {
       my = e.clientY;
       if (dotRef.current)
         dotRef.current.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
-      hovering = !!(e.target as HTMLElement).closest?.(
+      const el = e.target as HTMLElement | null;
+      hovering = !!el?.closest?.(
         "a, button, [role='button'], summary, label"
       );
       ringRef.current?.classList.toggle(styles.ringHover, hovering);
+      layerRef.current?.classList.toggle(
+        styles.layerDark,
+        !!el?.closest?.("[data-adaptive-surface]")
+      );
     };
 
     let raf = 0;
@@ -61,7 +67,7 @@ export function CustomCursor() {
   if (!enabled) return null;
 
   return (
-    <div aria-hidden className={styles.layer}>
+    <div ref={layerRef} aria-hidden className={styles.layer}>
       <div ref={ringRef} className={styles.ring} />
       <div ref={dotRef} className={styles.dot} />
     </div>

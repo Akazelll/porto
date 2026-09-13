@@ -66,7 +66,7 @@ export function SkillsSection() {
                 <span className="text-primary">layer by layer.</span>
               </>
             }
-            lead="Hover a row: the architecture model mirrors it. Drag the model to explore it your own way."
+            lead="Hover a row: the architecture model mirrors it. Drag or press arrow keys to explore it your own way."
           />
         </ScrollReveal>
 

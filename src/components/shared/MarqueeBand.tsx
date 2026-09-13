@@ -20,7 +20,7 @@ export function MarqueeBand() {
             {PHRASE} <span className="font-mono text-sm font-medium">→ Hubungi Saya</span>
           </p>
         ) : (
-          <div className="flex w-max motion-safe:animate-[marquee_28s_linear_infinite] motion-reduce:animate-none">
+          <div className="flex w-max motion-safe:animate-[marquee_28s_linear_infinite] motion-reduce:animate-none group-hover:[animation-play-state:paused] group-focus-visible:[animation-play-state:paused]">
             <span className="sr-only">Hubungi saya</span>
             {Array.from({ length: 8 }).map((_, i) => (
               <span

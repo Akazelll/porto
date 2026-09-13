@@ -137,7 +137,7 @@ export function Navbar() {
       </div>
 
       {/* mobile: logo + menu */}
-      <div className="flex w-full items-center justify-between py-2.5 pl-2.5 md:hidden">
+      <div className="flex w-full items-center justify-between py-2.5 pl-2.5 pr-5 md:hidden">
         {logo}
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
           <SheetTrigger asChild>

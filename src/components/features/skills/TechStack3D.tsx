@@ -111,9 +111,19 @@ export default function TechStack3D({
   const rot = useRef(0);
   const dragging = useRef<{ x: number } | null>(null);
 
+  // WCAG 2.2.2: arrows drive the same rot ref as pointer drag
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault(); // stop page scroll while model has focus
+    rot.current += (e.key === "ArrowRight" ? 1 : -1) * 0.16;
+  };
+
   return (
     <div
-      className="h-full w-full cursor-grab touch-pan-y active:cursor-grabbing"
+      tabIndex={0}
+      aria-label="Tech stack model. Rotate with left and right arrow keys."
+      className="h-full w-full cursor-grab touch-pan-y rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-primary/50 active:cursor-grabbing"
+      onKeyDown={onKeyDown}
       onPointerDown={(e) => (dragging.current = { x: e.clientX })}
       onPointerMove={(e) => {
         if (!dragging.current) return;

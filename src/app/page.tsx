@@ -34,7 +34,7 @@ export default async function Home() {
   return (
     <div className="relative flex min-h-screen flex-col bg-background">
       <Navbar />
-      <main className="flex-grow">
+      <main id="main" tabIndex={-1} className="flex-grow">
         <HeroSection repoCount={repoCount} />
         <AboutPage />
         <SkillsSection />

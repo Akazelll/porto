@@ -14,7 +14,7 @@ export default function ProjectsPage() {
   return (
     <div className="relative flex min-h-screen flex-col bg-background">
       <Navbar />
-      <main className="flex-grow py-24 sm:py-32">
+      <main id="main" tabIndex={-1} className="flex-grow py-24 sm:py-32">
         <div className="mx-auto w-full max-w-7xl px-6 lg:px-16">
           <div className="max-w-lg">
             <SectionHeading
