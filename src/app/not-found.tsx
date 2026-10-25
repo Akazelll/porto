@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Button } from "@/components/ui/button";
+import { LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button";
 import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
@@ -16,12 +16,18 @@ export default function NotFound() {
         <p className="max-w-sm text-base text-muted-foreground">
           This route returns nothing. Head back and try a project instead.
         </p>
-        <Link href="/">
-          <Button className="mt-2 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90">
+        <LiquidGlassButton
+          asChild
+          interactive
+          material="regular"
+          appearance="dark"
+          className="mt-2 px-7 py-3 text-sm font-semibold text-primary border border-primary/30 hover:border-primary/60 shadow-[0_4px_24px_rgba(0,229,255,0.15)]"
+        >
+          <Link href="/">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Home
-          </Button>
-        </Link>
+          </Link>
+        </LiquidGlassButton>
       </main>
       <Footer />
     </div>

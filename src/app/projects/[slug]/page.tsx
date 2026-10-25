@@ -6,6 +6,7 @@ import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 
 import { projects, getProjectBySlug, getAdjacentProjects } from "@/lib/data";
 import { Button } from "@/components/ui/button";
+import { LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import ScrollReveal from "@/components/shared/ScrollReveal";
@@ -91,12 +92,18 @@ export default async function ProjectDetailPage({
                   </p>
                   <div className="mt-4 flex flex-col gap-2.5">
                     {hasLink(project.liveLink) && (
-                      <Link href={project.liveLink} target="_blank" rel="noopener noreferrer">
-                        <Button className="w-full justify-start rounded-xl bg-primary text-primary-foreground hover:bg-primary/90">
+                      <LiquidGlassButton
+                        asChild
+                        interactive
+                        material="regular"
+                        appearance="dark"
+                        className="w-full justify-start rounded-xl px-4 py-3 text-sm font-semibold text-primary border border-primary/30 hover:border-primary/60 shadow-[0_4px_20px_rgba(0,229,255,0.12)]"
+                      >
+                        <Link href={project.liveLink} target="_blank" rel="noopener noreferrer">
                           <ExternalLink className="mr-2 h-4 w-4" />
                           View Live Project
-                        </Button>
-                      </Link>
+                        </Link>
+                      </LiquidGlassButton>
                     )}
                     {hasLink(project.repoLink) && (
                       <Link href={project.repoLink} target="_blank" rel="noopener noreferrer">

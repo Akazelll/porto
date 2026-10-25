@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { usePathname } from "next/navigation";
-import LiquidGlass from "liquid-glass-react";
+import { LiquidGlass } from "@/components/ui/apple-tahoe-liquid-glass-button";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -72,16 +72,6 @@ export function Navbar() {
 
   const leftLinks = navigationItems.filter((i) => ["About", "Skills"].includes(i.name));
   const rightLinks = navigationItems.filter((i) => ["Projects", "Contact"].includes(i.name));
-
-  // remount LiquidGlass on significant viewport width change so the SVG displacement map regenerates
-  const [vw, setVw] = useState(0);
-  useEffect(() => {
-    setVw(window.innerWidth);
-    let t: ReturnType<typeof setTimeout>;
-    const onResize = () => { clearTimeout(t); t = setTimeout(() => setVw(window.innerWidth), 200); };
-    window.addEventListener("resize", onResize, { passive: true });
-    return () => { clearTimeout(t); window.removeEventListener("resize", onResize); };
-  }, []);
 
   const NavLink = ({ item }: { item: { name: string; href: string } }) => {
     const id = item.href.replace("/#", "");
@@ -178,21 +168,20 @@ export function Navbar() {
   );
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex h-20 justify-center">
-      {/* overLight intentionally NOT passed: keeps the library's bg-black shadow divs at opacity-0.
-          [&>.glass]:w-full stretches the shrink-wrapped pill so blur/border align with the 56rem frame */}
+    <header className="fixed inset-x-0 top-0 z-50 flex h-20 items-center justify-center pointer-events-none px-4">
       <LiquidGlass
-        key={Math.round(vw / 100)}
-        className="pointer-events-auto w-[min(56rem,calc(100vw-2rem))] [&>div.glass]:!flex [&>div.glass]:!w-full [&>div.glass>div]:!w-full [&>div.glass]:bg-white/10 [&>div.glass]:ring-1 [&>div.glass]:ring-black/10"
-        style={{ position: "fixed", top: 44, left: "50%" }}
-        padding="0px"
-        cornerRadius={30}
-        displacementScale={48}
-        blurAmount={0.12}
-        saturation={150}
-        aberrationIntensity={1.5}
-        elasticity={0.08}
-        mode="standard"
+        material="regular"
+        appearance={onLight ? "light" : "dark"}
+        refraction={18}
+        blur={1.5}
+        mode="auto"
+        interactive={false}
+        className={cn(
+          "pointer-events-auto w-[min(56rem,calc(100vw-2rem))] !rounded-full px-2 py-1 transition-colors duration-300",
+          onLight
+            ? "border border-black/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)]"
+            : "border border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.25)]"
+        )}
       >
         {content}
       </LiquidGlass>

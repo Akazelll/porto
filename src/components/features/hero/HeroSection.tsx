@@ -3,7 +3,7 @@
 import { Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button";
 import { PhotoFrame } from "@/components/shared/PhotoFrame";
 import { StatBar } from "./StatBar";
 
@@ -82,19 +82,29 @@ export function HeroSection({ repoCount }: { repoCount: number | null }) {
                 className="aspect-[3/4] w-[min(66vw,290px)]"
               />
               <div className="absolute inset-x-0 -bottom-6 z-10 flex flex-col items-center gap-2">
-                <Link href="/projects">
-                  <Button size="lg" className="rounded-full bg-primary px-6 font-semibold text-primary-foreground shadow-[0_8px_32px_rgba(14,116,144,0.45)] hover:bg-primary/90">
+                <LiquidGlassButton
+                  asChild
+                  interactive
+                  tint="#0B6E4F"
+                  material="regular"
+                  appearance="light"
+                  className="px-7 py-3 text-sm font-semibold text-white shadow-[0_8px_32px_rgba(11,110,79,0.35)]"
+                >
+                  <Link href="/projects">
                     View Projects
-                  </Button>
-                </Link>
-                <Link href="/#contact">
-                  <Button
-                    size="lg"
-                    className="rounded-full border border-black/10 bg-panel px-6 font-semibold text-panel-foreground hover:bg-black/5"
-                  >
+                  </Link>
+                </LiquidGlassButton>
+                <LiquidGlassButton
+                  asChild
+                  interactive
+                  material="clear"
+                  appearance="light"
+                  className="border border-black/10 px-7 py-3 text-sm font-semibold text-panel-foreground hover:bg-black/5"
+                >
+                  <Link href="/#contact">
                     Let&apos;s Collaborate
-                  </Button>
-                </Link>
+                  </Link>
+                </LiquidGlassButton>
               </div>
             </div>
           </div>

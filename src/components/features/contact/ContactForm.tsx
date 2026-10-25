@@ -6,7 +6,7 @@ import { Mail, Send, Github, Linkedin } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
+import { LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -115,13 +115,16 @@ export function ContactForm() {
                   className="rounded-xl border-border/60 bg-card focus-visible:border-primary focus-visible:ring-primary/20"
                 />
               </div>
-              <Button
+              <LiquidGlassButton
                 type="submit"
-                className="w-full rounded-xl bg-primary text-primary-foreground hover:bg-primary/90"
+                interactive
+                material="regular"
+                appearance="dark"
+                className="w-full py-4 text-sm font-semibold text-primary border border-primary/30 hover:border-primary/60 shadow-[0_4px_24px_rgba(0,229,255,0.15)]"
               >
-                <Send className="mr-2 h-4 w-4" />
+                <Send className="h-4 w-4" />
                 Send Message
-              </Button>
+              </LiquidGlassButton>
             </form>
           </ScrollReveal>
 
