@@ -186,7 +186,7 @@ export function Navbar() {
       </div>
 
       {/* mobile: logo + toggle + expanding liquid glass drawer */}
-      <div className="flex w-full items-center justify-between py-2.5 pl-2.5 pr-5 md:hidden">
+      <div className="flex w-full items-center justify-between py-1.5 pl-2.5 pr-3 md:hidden">
         {logo}
         <Button
           ref={toggleRef}
@@ -198,13 +198,13 @@ export function Navbar() {
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           onClick={() => setIsMenuOpen((open) => !open)}
           className={cn(
-            "rounded-full focus-visible:ring-2",
+            "size-11 rounded-full focus-visible:ring-2",
             onLight
               ? "text-panel-foreground hover:bg-black/5 hover:text-panel-foreground focus-visible:ring-panel-foreground"
               : "text-white hover:bg-white/10 hover:text-white focus-visible:ring-primary"
           )}
         >
-          <span className="relative flex h-5 w-5 items-center justify-center">
+          <span className="relative flex size-6 items-center justify-center">
             <motion.span
               aria-hidden
               initial={false}
@@ -220,7 +220,7 @@ export function Navbar() {
               }
               className="absolute inset-0 flex items-center justify-center"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="size-6" />
             </motion.span>
             <motion.span
               aria-hidden
@@ -237,7 +237,7 @@ export function Navbar() {
               }
               className="absolute inset-0 flex items-center justify-center"
             >
-              <X className="h-5 w-5" />
+              <X className="size-6" />
             </motion.span>
           </span>
         </Button>
