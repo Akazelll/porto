@@ -40,17 +40,30 @@ export function SkillsSection() {
       setProgress(1);
       return;
     }
-    const onScroll = () => {
+    if (!isLg) return;
+    let rafId = 0;
+    let ticking = false;
+    const measure = () => {
+      ticking = false;
       if (!sectionRef.current) return;
       const rect = sectionRef.current.getBoundingClientRect();
       const vh = window.innerHeight;
       const raw = (vh - rect.top) / (vh + rect.height);
-      setProgress(Math.min(1, Math.max(0, raw * 2)));
+      const next = Math.round(Math.min(1, Math.max(0, raw * 2)) * 100) / 100;
+      setProgress((prev) => (prev === next ? prev : next));
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      rafId = requestAnimationFrame(measure);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [reduceMotion]);
+    measure();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(rafId);
+    };
+  }, [reduceMotion, isLg]);
 
   return (
     <section id="skills" ref={sectionRef} className="relative py-24 sm:py-32">

@@ -98,7 +98,7 @@ html { scrollbar-width: none; scroll-padding-top: 5.5rem; }
 
 /* marquee: expects a duplicated track, shifted half */
 @keyframes marquee {
-  to { transform: translateX(-50%); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 /* hero entrance in CSS: LCP text paints without waiting for JS */
@@ -127,7 +127,7 @@ html { scrollbar-width: none; scroll-padding-top: 5.5rem; }
   mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
 }
 
-/* 2-tier dark liquid glass surfaces over #0a0e12 (R-10 override approved; AA verified) */
+/* 2-tier dark liquid glass surfaces over solid #0a0e12 (omits backdrop-filter to avoid offscreen GPU blur passes on iOS WebKit) */
 @utility glass-card {
   background-image: linear-gradient(
     180deg,
@@ -135,8 +135,6 @@ html { scrollbar-width: none; scroll-padding-top: 5.5rem; }
     rgba(255, 255, 255, 0.03) 48%,
     rgba(255, 255, 255, 0.015) 100%
   );
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
-  backdrop-filter: blur(16px) saturate(135%);
   border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
@@ -150,8 +148,6 @@ html { scrollbar-width: none; scroll-padding-top: 5.5rem; }
     rgba(255, 255, 255, 0.05) 0%,
     rgba(255, 255, 255, 0.015) 100%
   );
-  -webkit-backdrop-filter: blur(12px) saturate(120%);
-  backdrop-filter: blur(12px) saturate(120%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }

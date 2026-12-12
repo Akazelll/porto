@@ -33,44 +33,60 @@ export function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (pathname !== "/") {
-        setOnLight(false);
-        setOnLightBottom(false);
-        return;
-      }
+    if (pathname !== "/") {
+      setOnLight(false);
+      setOnLightBottom(false);
+      return;
+    }
+
+    const sections = navigationItems
+      .map((item) => {
+        const id = item.href.replace("/#", "");
+        return { id, el: document.getElementById(id) };
+      })
+      .filter((s): s is { id: string; el: HTMLElement } => Boolean(s.el));
+    const lightSurfaces = Array.from(document.querySelectorAll<HTMLElement>("[data-adaptive-surface]"));
+
+    let rafId = 0;
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
       const scrollPosition = window.scrollY + 180;
       let currentSection = "";
-      navigationItems.forEach((item) => {
-        const id = item.href.replace("/#", "");
-        const section = document.getElementById(id);
-        if (
-          section &&
-          scrollPosition >= section.offsetTop &&
-          scrollPosition < section.offsetTop + section.clientHeight
-        ) {
+      for (const { id, el } of sections) {
+        if (scrollPosition >= el.offsetTop && scrollPosition < el.offsetTop + el.clientHeight) {
           currentSection = id;
+          break;
         }
-      });
-      setActiveSection(currentSection);
+      }
+      setActiveSection((prev) => (prev === currentSection ? prev : currentSection));
 
-      const lightSurfaces = document.querySelectorAll("[data-adaptive-surface]");
       const dockBottom = window.innerHeight - 16;
       const dockTop = dockBottom - 68;
       let overLight = false;
       let overLightBottom = false;
-      lightSurfaces.forEach((el) => {
+      for (const el of lightSurfaces) {
         const r = el.getBoundingClientRect();
         if (r.top < PILL_BOTTOM && r.bottom > PILL_TOP) overLight = true;
         if (r.top < dockBottom && r.bottom > dockTop) overLightBottom = true;
-      });
-      setOnLight(overLight);
-      setOnLightBottom(overLightBottom);
+      }
+      setOnLight((prev) => (prev === overLight ? prev : overLight));
+      setOnLightBottom((prev) => (prev === overLightBottom ? prev : overLightBottom));
+    };
+
+    const handleScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      rafId = requestAnimationFrame(update);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    update();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(rafId);
+    };
   }, [pathname]);
 
   useEffect(() => {

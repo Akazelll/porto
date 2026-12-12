@@ -134,6 +134,10 @@ export function detectEngine(): GlassEngine {
     detectedEngine = "gecko";
     return detectedEngine;
   }
+  if (/iPhone|iPad|iPod/.test(ua)) {
+    detectedEngine = "webkit";
+    return detectedEngine;
+  }
   const brands = (
     navigator as Navigator & { userAgentData?: { brands?: { brand: string }[] } }
   ).userAgentData?.brands;
@@ -1244,23 +1248,24 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
     let fluidRaf = 0;
 
     const build = (w: number, h: number, radius: number) => {
-      const bz = Math.round(bezel ?? Math.min(32, Math.min(w, h) / 2));
-      const planes = { bezel: bz, dark, tint: tintRGB };
-      const outline = squircleOutline(w, h, radius);
-      const overlay = overlayURL(w, h, radius, planes);
       if (mode !== "refract") {
         if (heldFilter) {
           releaseFilter(heldFilter);
           heldFilter = null;
         }
+        // WebKit/Gecko frost path skips CPU canvas/SVG work and relies on GPU CSS blur + specular rim
         setMap((prev) => {
-          const id = `frost|${w}|${h}|${radius}|${appearance}|${material}|${tint ?? ""}`;
+          const id = `frost|${appearance}|${material}|${tint ?? ""}`;
           return prev && prev.filterId === id
             ? prev
-            : { field: "", overlay, clip: outline.polygon, w, h, filterId: id };
+            : { field: "", overlay: "", clip: "", w, h, filterId: id };
         });
         return;
       }
+      const bz = Math.round(bezel ?? Math.min(32, Math.min(w, h) / 2));
+      const planes = { bezel: bz, dark, tint: tintRGB };
+      const outline = squircleOutline(w, h, radius);
+      const overlay = overlayURL(w, h, radius, planes);
       const field = fieldURL(w, h, radius, planes);
       const filterId = `lgf${w}x${h}r${radius}b${bz}f${Math.round(amount * 10)}${appearance === "dark" ? "d" : "l"}${material === "regular" ? "R" : "C"}${tint ?? ""}p${Math.round(dispersion * 100)}${nested ? "n" : ""}`
         .replace(/[^a-zA-Z0-9-]/g, "");
@@ -1321,6 +1326,17 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
       setResizing(false);
       build(w, h, radius);
     };
+
+    if (mode !== "refract") {
+      setFluidFrame(null);
+      setResizing(false);
+      build(0, 0, 0);
+      return () => {
+        disposed = true;
+        if (heldFilter) releaseFilter(heldFilter);
+        if (heldResizeFilter) releaseFilter(heldResizeFilter);
+      };
+    }
 
     const observer = new ResizeObserver(() => {
       const w = Math.round(lens.offsetWidth);
@@ -1395,15 +1411,15 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
           pointerEvents: "none",
           backdropFilter: backdrop,
           WebkitBackdropFilter: backdrop,
-          clipPath: resizing ? undefined : map?.clip,
+          clipPath: resizing || !map?.clip ? undefined : map.clip,
           transform: fluidTransform,
           transformOrigin: "0 0",
         } as React.CSSProperties}
       />
       {map ? (
         <>
-          {/* Overlay plane: exact squircle rim when settled; border-radius-matched specular inset while resizing */}
-          {resizing ? (
+          {/* Overlay plane: exact squircle rim when settled in refract; border-radius specular inset while resizing or in frost */}
+          {resizing || !map.overlay ? (
             <span
               aria-hidden
               style={{

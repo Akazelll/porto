@@ -18,10 +18,14 @@ export function PhotoFrame({
 }) {
   return (
     <div className={cn("relative", className)}>
-      {/* cyan rim glow */}
+      {/* radial gradient avoids expensive 70px Retina GPU blur buffers on iOS WebKit */}
       <div
         aria-hidden
-        className="absolute -inset-5 -z-10 rounded-[40%] bg-primary/10 blur-[70px]"
+        className="pointer-events-none absolute -inset-10 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(0, 229, 255, 0.14) 0%, rgba(0, 229, 255, 0.04) 42%, transparent 72%)",
+        }}
       />
       <div
         className={cn(
