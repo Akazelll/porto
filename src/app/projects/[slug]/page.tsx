@@ -86,7 +86,7 @@ export default async function ProjectDetailPage({
           <div className="lg:col-span-1">
             <div className="sticky top-24 space-y-6">
               {hasLink(project.liveLink) || hasLink(project.repoLink) ? (
-                <div className="rounded-2xl border border-white/10 bg-card p-5">
+                <div className="glass-card rounded-2xl p-5">
                   <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
                     Links
                   </p>
@@ -109,7 +109,7 @@ export default async function ProjectDetailPage({
                       <Link href={project.repoLink} target="_blank" rel="noopener noreferrer">
                         <Button
                           variant="outline"
-                          className="w-full justify-start rounded-xl border-white/10 hover:border-primary/40 hover:bg-primary/8 hover:text-primary"
+                          className="w-full justify-start rounded-xl border-white/10 bg-background/40 hover:border-primary/40 hover:bg-primary/8 hover:text-primary"
                         >
                           <Github className="mr-2 h-4 w-4" />
                           View Code
@@ -120,7 +120,7 @@ export default async function ProjectDetailPage({
                 </div>
               ) : null}
 
-              <div className="rounded-2xl border border-white/10 bg-card p-5">
+              <div className="glass-card-subtle rounded-2xl p-5">
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
                   Technologies
                 </p>
@@ -140,7 +140,7 @@ export default async function ProjectDetailPage({
         </div>
 
         <ScrollReveal className="mt-12">
-          <div className="rounded-2xl border border-white/10 bg-card p-7 sm:p-9">
+          <div className="glass-card rounded-2xl p-7 sm:p-9">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
               The Problem
             </p>
@@ -151,7 +151,7 @@ export default async function ProjectDetailPage({
         </ScrollReveal>
 
         <ScrollReveal className="mt-6">
-          <div className="rounded-2xl border border-white/10 bg-card p-7 sm:p-9">
+          <div className="glass-card rounded-2xl p-7 sm:p-9">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
               What I Built
             </p>
@@ -168,7 +168,7 @@ export default async function ProjectDetailPage({
 
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <ScrollReveal>
-            <div className="h-full rounded-2xl border border-white/10 bg-card p-7 sm:p-9">
+            <div className="glass-card-subtle h-full rounded-2xl p-7 sm:p-9">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
                 Challenge
               </p>
@@ -178,7 +178,7 @@ export default async function ProjectDetailPage({
             </div>
           </ScrollReveal>
           <ScrollReveal delay={0.05}>
-            <div className="h-full rounded-2xl border border-white/10 bg-card p-7 sm:p-9">
+            <div className="glass-card-subtle h-full rounded-2xl p-7 sm:p-9">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
                 Result & Learning
               </p>
@@ -194,7 +194,7 @@ export default async function ProjectDetailPage({
           {prev && (
             <Link
               href={`/projects/${prev.slug}`}
-              className="group flex flex-col rounded-2xl border border-white/10 bg-card p-5 transition hover:border-primary/40 motion-reduce:transition-none"
+              className="glass-card-subtle group flex flex-col rounded-2xl p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <span className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
                 ← Previous
@@ -207,7 +207,7 @@ export default async function ProjectDetailPage({
           {next && (
             <Link
               href={`/projects/${next.slug}`}
-              className="group flex flex-col items-end rounded-2xl border border-white/10 bg-card p-5 text-right transition hover:border-primary/40 motion-reduce:transition-none sm:col-start-2 sm:row-start-1"
+              className="glass-card-subtle group flex flex-col items-end rounded-2xl p-5 text-right transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:col-start-2 sm:row-start-1"
             >
               <span className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
                 Next →

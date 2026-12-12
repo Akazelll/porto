@@ -17,7 +17,7 @@ export function ProjectCard({
     <ScrollReveal delay={index * 0.05}>
       <Link
         href={`/projects/${project.slug}`}
-        className="group block h-full overflow-hidden rounded-2xl border border-white/10 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_12px_40px_rgba(0,229,255,0.08)] focus-visible:border-primary/60 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+        className="glass-card group block h-full overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.26),0_14px_36px_-10px_rgba(0,0,0,0.55)] focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
         <div className="relative aspect-[16/10] overflow-hidden">
           <Image
@@ -44,13 +44,13 @@ export function ProjectCard({
             {project.technologies.slice(0, 3).map((tech) => (
               <span
                 key={tech}
-                className="rounded-md border border-white/10 bg-background px-2 py-0.5 font-mono text-xs text-muted-foreground"
+                className="rounded-md border border-white/10 bg-background/60 px-2 py-0.5 font-mono text-xs text-muted-foreground"
               >
                 {tech}
               </span>
             ))}
             {project.technologies.length > 3 && (
-              <span className="rounded-md border border-white/10 bg-background px-2 py-0.5 font-mono text-xs text-muted-foreground">
+              <span className="rounded-md border border-white/10 bg-background/60 px-2 py-0.5 font-mono text-xs text-muted-foreground">
                 +{project.technologies.length - 3}
               </span>
             )}

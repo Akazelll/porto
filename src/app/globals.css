@@ -127,6 +127,35 @@ html { scrollbar-width: none; scroll-padding-top: 5.5rem; }
   mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
 }
 
+/* 2-tier dark liquid glass surfaces over #0a0e12 (R-10 override approved; AA verified) */
+@utility glass-card {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.03) 48%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 8px 28px -8px rgba(0, 0, 0, 0.45);
+}
+
+@utility glass-card-subtle {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
 /* .custom-cursor is added to <html> only while CustomCursor is active */
 html.custom-cursor,
 html.custom-cursor * { cursor: none !important; }
@@ -139,6 +168,7 @@ html.custom-cursor textarea { cursor: text !important; }
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     background-color: transparent !important;
+    background-image: none !important;
     color: #101418 !important;
     box-shadow: none !important;
     text-shadow: none !important;

@@ -119,14 +119,17 @@ const useIsoLayoutEffect =
   typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
 let detectedEngine: GlassEngine | null = null;
+let cachedUA: string | null = null;
 
 /** Chromium renders SVG filters in backdrop-filter; the others frost.
  * Chrome's UA contains "Safari/", so Safari is detected by NOT having any
  * Chromium token — never by the presence of "Safari" alone. */
 export function detectEngine(): GlassEngine {
-  if (detectedEngine) return detectedEngine;
   if (typeof navigator === "undefined") return "webkit";
   const ua = navigator.userAgent;
+  if (detectedEngine && cachedUA === ua) return detectedEngine;
+  cachedUA = ua;
+  detectedMode = null;
   if (/Firefox\//.test(ua)) {
     detectedEngine = "gecko";
     return detectedEngine;
@@ -151,7 +154,8 @@ export function detectEngine(): GlassEngine {
 let detectedMode: "refract" | "frost" | null = null;
 
 function detectMode(): "refract" | "frost" {
-  if (detectedMode) return detectedMode;
+  const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
+  if (detectedMode && cachedUA === ua) return detectedMode;
   // auto genuinely tries refraction: only a definitively non-Chromium
   // engine frosts. If map generation then fails per element, that element
   // degrades to frost on its own (field === "" path).
@@ -860,17 +864,19 @@ function releaseFilter(id: string): void {
   }
 }
 
-/** The reference's per-lens chain (lens-layers.ts:181-204) as markup. */
+/** The reference's per-lens chain (lens-layers.ts:181-204) as markup.
+ * When `field` is omitted, produces the identical blur+tone chain without
+ * aspect-locked displacement/alpha masking (used while resizing). */
 function filterMarkup(opts: {
-  w: number; h: number; field: string; material: GlassMaterial; appearance: GlassAppearance;
+  w?: number; h?: number; field?: string; material: GlassMaterial; appearance: GlassAppearance;
   refraction: number; dispersion: number; tint?: [number, number, number]; nested: boolean;
 }): string {
-  const { w, h, field, material, appearance, refraction, dispersion, tint, nested } = opts;
+  const { w = 0, h = 0, field, material, appearance, refraction, dispersion, tint, nested } = opts;
   const dark = appearance === "dark";
   const spec = material === "regular" ? (dark ? MATERIALS.regular.dark : MATERIALS.regular.light) : null;
-  const parts: string[] = [
-    `<feImage href="${field}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="field"/>`,
-  ];
+  const parts: string[] = field
+    ? [`<feImage href="${field}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="field"/>`]
+    : [];
   let base = "SourceGraphic";
   if (spec) {
     parts.push(
@@ -881,28 +887,32 @@ function filterMarkup(opts: {
     );
     base = "mix";
   }
-  if (dispersion > 0) {
-    const s = refraction * 2;
-    parts.push(
-      `<feDisplacementMap in="${base}" in2="field" scale="${s * (1 + dispersion)}" xChannelSelector="R" yChannelSelector="G" result="dr"/>`,
-      `<feDisplacementMap in="${base}" in2="field" scale="${s}" xChannelSelector="R" yChannelSelector="G" result="dg"/>`,
-      `<feDisplacementMap in="${base}" in2="field" scale="${s * (1 - dispersion)}" xChannelSelector="R" yChannelSelector="G" result="db"/>`,
-      `<feColorMatrix in="dr" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>`,
-      `<feColorMatrix in="dg" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>`,
-      `<feColorMatrix in="db" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/>`,
-      `<feBlend in="r" in2="g" mode="screen" result="rg"/>`,
-      `<feBlend in="rg" in2="b" mode="screen" result="refracted"/>`
-    );
-  } else {
-    // With dispersion the three passes above already did the bend; bending
-    // their result a second time doubled the refraction.
-    parts.push(
-      `<feDisplacementMap in="${base}" in2="field" scale="${refraction * 2}" xChannelSelector="R" yChannelSelector="G" result="refracted"/>`
-    );
+  let toneInput = base;
+  if (field) {
+    if (dispersion > 0) {
+      const s = refraction * 2;
+      parts.push(
+        `<feDisplacementMap in="${base}" in2="field" scale="${s * (1 + dispersion)}" xChannelSelector="R" yChannelSelector="G" result="dr"/>`,
+        `<feDisplacementMap in="${base}" in2="field" scale="${s}" xChannelSelector="R" yChannelSelector="G" result="dg"/>`,
+        `<feDisplacementMap in="${base}" in2="field" scale="${s * (1 - dispersion)}" xChannelSelector="R" yChannelSelector="G" result="db"/>`,
+        `<feColorMatrix in="dr" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>`,
+        `<feColorMatrix in="dg" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>`,
+        `<feColorMatrix in="db" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/>`,
+        `<feBlend in="r" in2="g" mode="screen" result="rg"/>`,
+        `<feBlend in="rg" in2="b" mode="screen" result="refracted"/>`
+      );
+    } else {
+      // With dispersion the three passes above already did the bend; bending
+      // their result a second time doubled the refraction.
+      parts.push(
+        `<feDisplacementMap in="${base}" in2="field" scale="${refraction * 2}" xChannelSelector="R" yChannelSelector="G" result="refracted"/>`
+      );
+    }
+    toneInput = "refracted";
   }
   const table = toneTable(material, appearance, nested);
   parts.push(
-    `<feComponentTransfer in="refracted" result="tone"><feFuncR type="table" tableValues="${table}"/><feFuncG type="table" tableValues="${table}"/><feFuncB type="table" tableValues="${table}"/></feComponentTransfer>`
+    `<feComponentTransfer in="${toneInput}" result="tone"><feFuncR type="table" tableValues="${table}"/><feFuncG type="table" tableValues="${table}"/><feFuncB type="table" tableValues="${table}"/></feComponentTransfer>`
   );
   let color = "tone";
   if (material === "regular") {
@@ -923,7 +933,7 @@ function filterMarkup(opts: {
     );
     color = "tinted";
   }
-  parts.push(`<feComposite in="${color}" in2="field" operator="in"/>`);
+  if (field) parts.push(`<feComposite in="${color}" in2="field" operator="in"/>`);
   return parts.join("");
 }
 
@@ -1187,6 +1197,8 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
   // Fluid layout: the glass springs from its old size to the new one.
   const [fluidFrame, setFluidFrame] = React.useState<{ w: number; h: number } | null>(null);
   const [elementSize, setElementSize] = React.useState<{ w: number; h: number } | null>(null);
+  const [resizing, setResizing] = React.useState(false);
+  const [resizeFilterId, setResizeFilterId] = React.useState<string | null>(null);
   const fluidRef = useRefLatest({ fluid });
   const tintRGB = React.useMemo(() => tintChannels(tint), [tint]);
   const dark = appearance === "dark";
@@ -1211,11 +1223,22 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
     const element = rootRef.current;
     if (!lens || !element) return;
     let raf = 0;
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     let disposed = false;
     let heldFilter: string | null = null;
+    let heldResizeFilter: string | null = null;
     // Glass nested inside another glass reads differently (material-graph.ts).
     const nested = Boolean(element.parentElement?.closest("[data-liquid-glass]"));
     const amount = refraction ?? (nested ? 8 : 18);
+    if (mode === "refract") {
+      const rId = `lgr${appearance === "dark" ? "d" : "l"}${material === "regular" ? "R" : "C"}${tint ?? ""}${nested ? "n" : ""}`
+        .replace(/[^a-zA-Z0-9-]/g, "");
+      acquireFilter(rId, filterMarkup({ material, appearance, refraction: amount, dispersion: 0, tint: tintRGB, nested }));
+      heldResizeFilter = rId;
+      setResizeFilterId(rId);
+    } else {
+      setResizeFilterId(null);
+    }
     let ws: Spring | null = null;
     let hs: Spring | null = null;
     let fluidRaf = 0;
@@ -1295,11 +1318,26 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
         return;
       }
       setFluidFrame(null);
+      setResizing(false);
       build(w, h, radius);
     };
 
     const observer = new ResizeObserver(() => {
-      if (!raf) raf = requestAnimationFrame(measure);
+      const w = Math.round(lens.offsetWidth);
+      const h = Math.round(lens.offsetHeight);
+      const prev = mapRef.current;
+      if (prev && prev.w === w && prev.h === h) return;
+      if (!prev || fluidRef.current?.fluid) {
+        if (!raf) raf = requestAnimationFrame(measure);
+        return;
+      }
+      // Keep existing SVG filter stretching on GPU until size spring settles
+      setResizing(true);
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resizeTimer = undefined;
+        measure();
+      }, 120);
     });
     measure();
     observer.observe(lens);
@@ -1308,7 +1346,9 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
       observer.disconnect();
       cancelAnimationFrame(raf);
       cancelAnimationFrame(fluidRaf);
+      if (resizeTimer) clearTimeout(resizeTimer);
       if (heldFilter) releaseFilter(heldFilter);
+      if (heldResizeFilter) releaseFilter(heldResizeFilter);
     };
   }, [mode, bezel, appearance, material, tint, dark, tintRGB, refraction, dispersion, fluid, motion, rootRef]);
 
@@ -1325,8 +1365,9 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
   const cssTone = `saturate(${saturation}) brightness(${dark ? brightness * 0.88 : brightness})`;
   const engineBlur =
     engine === "webkit" ? Math.min(fallbackBlur, 16) : fallbackBlur;
-  const backdrop = refracting
-    ? `url(#${map!.filterId})${blur > 0 ? ` blur(${blur}px)` : ""}`
+  const activeFilterId = resizing && resizeFilterId ? resizeFilterId : map?.filterId;
+  const backdrop = refracting && activeFilterId
+    ? `url(#${activeFilterId})${blur > 0 ? ` blur(${blur}px)` : ""}`
     : material === "regular"
       ? `blur(${Math.max(2, engineBlur * 0.5)}px) ${cssTone}`
       : `blur(${engineBlur}px) ${cssTone}`;
@@ -1354,28 +1395,44 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
           pointerEvents: "none",
           backdropFilter: backdrop,
           WebkitBackdropFilter: backdrop,
-          clipPath: map?.clip,
+          clipPath: resizing ? undefined : map?.clip,
           transform: fluidTransform,
           transformOrigin: "0 0",
         } as React.CSSProperties}
       />
       {map ? (
         <>
-          {/* Overlay plane: the shader's rim light, its own alpha the mask. */}
-          <span
-            aria-hidden
-            style={{
-              position: "absolute",
-              inset: -2,
-              zIndex: -1,
-              pointerEvents: "none",
-              backgroundImage: `url(${map.overlay})`,
-              backgroundSize: "100% 100%",
-              backgroundRepeat: "no-repeat",
-              transform: fluidTransform,
-              transformOrigin: "0 0",
-            }}
-          />
+          {/* Overlay plane: exact squircle rim when settled; border-radius-matched specular inset while resizing */}
+          {resizing ? (
+            <span
+              aria-hidden
+              style={{
+                position: "absolute",
+                inset: 0,
+                zIndex: -1,
+                borderRadius: "inherit",
+                pointerEvents: "none",
+                boxShadow: dark
+                  ? "inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(255 255 255 / 0.1)"
+                  : "inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -1px 0 rgb(255 255 255 / 0.35)",
+              }}
+            />
+          ) : (
+            <span
+              aria-hidden
+              style={{
+                position: "absolute",
+                inset: -2,
+                zIndex: -1,
+                pointerEvents: "none",
+                backgroundImage: `url(${map.overlay})`,
+                backgroundSize: "100% 100%",
+                backgroundRepeat: "no-repeat",
+                transform: fluidTransform,
+                transformOrigin: "0 0",
+              }}
+            />
+          )}
           {/* Fills (fallback path; the filter bakes regular when refracting).
            * Dark appearance gets a veil so light/dark read distinctly. */}
           {!refracting && (material === "regular" || dark) ? (

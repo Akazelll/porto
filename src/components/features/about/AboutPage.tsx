@@ -47,7 +47,7 @@ export function AboutPage() {
           {/* right: profile card */}
           <ScrollReveal delay={0.12}>
             <div className="flex flex-col gap-6">
-              <div className="flex items-center gap-6 rounded-2xl border border-white/10 bg-card p-6">
+              <div className="glass-card flex items-center gap-6 rounded-2xl p-6">
                 <PhotoFrame
                   src="/images/profilepicture-about.jpg"
                   alt="Adam Raga"
@@ -74,7 +74,7 @@ export function AboutPage() {
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-2xl border border-border/60 bg-card p-5"
+                    className="glass-card-subtle rounded-2xl p-5"
                   >
                     <p className="font-display text-3xl font-semibold text-primary">{stat.value}</p>
                     <p className="mt-1 font-mono text-xs text-muted-foreground">{stat.label}</p>

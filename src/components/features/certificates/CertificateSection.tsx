@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { Pause, Play } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import ScrollReveal from "@/components/shared/ScrollReveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { certificates } from "@/lib/data";
@@ -53,17 +54,26 @@ export function CertificateSection() {
             title="Courses & achievements."
           />
         </ScrollReveal>
-        {!reduceMotion && (
-          <button
-            type="button"
-            onClick={togglePlaying}
-            aria-label={playing ? "Pause carousel" : "Play carousel"}
-            className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-border/60 px-4 font-mono text-xs text-muted-foreground transition hover:border-primary/40 hover:text-primary"
+        <div className="ml-auto flex items-center gap-4">
+          <Link
+            href="/certificate"
+            className="group inline-flex min-h-11 items-center gap-2 font-mono text-sm text-primary hover:underline"
           >
-            {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            {playing ? "Pause" : "Play"}
-          </button>
-        )}
+            All certificates
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+          </Link>
+          {!reduceMotion && (
+            <button
+              type="button"
+              onClick={togglePlaying}
+              aria-label={playing ? "Pause carousel" : "Play carousel"}
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-border/60 px-4 font-mono text-xs text-muted-foreground transition hover:border-primary/40 hover:text-primary"
+            >
+              {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+              {playing ? "Pause" : "Play"}
+            </button>
+          )}
+        </div>
       </div>
 
       {/* full-width carousel */}
@@ -101,7 +111,7 @@ export function CertificateSection() {
               key={index}
               className="w-[280px] flex-shrink-0 px-3 sm:w-[340px] lg:w-[400px]"
             >
-              <div className="overflow-hidden rounded-2xl border border-border/60 bg-card">
+              <div className="glass-card-subtle overflow-hidden rounded-2xl transition-colors duration-300 hover:border-white/20 motion-reduce:transition-none">
                 <div className="aspect-video overflow-hidden">
                   <Image
                     src={cert.image}

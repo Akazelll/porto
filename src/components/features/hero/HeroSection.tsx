@@ -81,14 +81,13 @@ export function HeroSection({ repoCount }: { repoCount: number | null }) {
                 tone="light"
                 className="aspect-[3/4] w-[min(66vw,290px)]"
               />
-              <div className="absolute inset-x-0 -bottom-6 z-10 flex flex-col items-center gap-2">
+              <div className="absolute inset-x-0 -bottom-6 z-10 hidden flex-col items-center gap-2 md:flex">
                 <LiquidGlassButton
                   asChild
                   interactive
-                  tint="#0B6E4F"
                   material="regular"
-                  appearance="light"
-                  className="px-7 py-3 text-sm font-semibold text-white shadow-[0_8px_32px_rgba(11,110,79,0.35)]"
+                  appearance="dark"
+                  className="border border-white/20 px-7 py-3 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(0,0,0,0.35)]"
                 >
                   <Link href="/projects">
                     View Projects
