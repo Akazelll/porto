@@ -10,6 +10,7 @@ import { LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-butt
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import ScrollReveal from "@/components/shared/ScrollReveal";
+import { ParallaxLayer } from "@/components/shared/motion/ParallaxLayer";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -48,7 +49,7 @@ export default async function ProjectDetailPage({
   const { prev, next } = getAdjacentProjects(project.slug);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-background">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background">
       <Navbar />
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-grow px-6 py-20 sm:py-28 lg:px-16">
         <Link
@@ -70,20 +71,22 @@ export default async function ProjectDetailPage({
         </ScrollReveal>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-3 lg:gap-12">
-          <ScrollReveal className="lg:col-span-2">
+          <ScrollReveal variant="scale" className="lg:col-span-2">
             <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/10">
-              <Image
-                src={project.image}
-                alt={`Screenshot of ${project.title}`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 90vw, 66vw"
-                className="object-cover"
-              />
+              <ParallaxLayer yRange={[-14, 14]} scaleRange={[1.08, 1.08]} className="h-full w-full">
+                <Image
+                  src={project.image}
+                  alt={`Screenshot of ${project.title}`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 90vw, 66vw"
+                  className="object-cover"
+                />
+              </ParallaxLayer>
             </div>
           </ScrollReveal>
 
-          <div className="lg:col-span-1">
+          <ScrollReveal variant="right" delay={0.08} className="lg:col-span-1">
             <div className="sticky top-24 space-y-6">
               {hasLink(project.liveLink) || hasLink(project.repoLink) ? (
                 <div className="glass-card rounded-2xl p-5">
@@ -136,10 +139,10 @@ export default async function ProjectDetailPage({
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
-        <ScrollReveal className="mt-12">
+        <ScrollReveal variant="up" className="mt-12">
           <div className="glass-card rounded-2xl p-7 sm:p-9">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
               The Problem
@@ -167,7 +170,7 @@ export default async function ProjectDetailPage({
         </ScrollReveal>
 
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <ScrollReveal>
+          <ScrollReveal variant="left">
             <div className="glass-card-subtle h-full rounded-2xl p-7 sm:p-9">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
                 Challenge
@@ -177,7 +180,7 @@ export default async function ProjectDetailPage({
               </p>
             </div>
           </ScrollReveal>
-          <ScrollReveal delay={0.05}>
+          <ScrollReveal variant="right" delay={0.05}>
             <div className="glass-card-subtle h-full rounded-2xl p-7 sm:p-9">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
                 Result & Learning

@@ -38,9 +38,14 @@ function CertificateItem({ cert }: { cert: Certificate }) {
 export function CertificateSection() {
   const allCertificates = [...certificates, ...certificates];
   const reduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const [playing, setPlaying] = useState(true);
   const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Pause desktop marquee off-screen so GPU stays idle during page scroll
   useEffect(() => {
@@ -59,13 +64,13 @@ export function CertificateSection() {
   return (
     <section id="certificates" ref={sectionRef} className="py-24 sm:py-32">
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-x-6 gap-y-2 px-6 lg:px-16">
-        <ScrollReveal>
+        <ScrollReveal variant="left">
           <SectionHeading
             eyebrow="Certificates"
             title="Courses & achievements."
           />
         </ScrollReveal>
-        <div className="ml-auto flex items-center gap-4">
+        <ScrollReveal variant="right" delay={0.08} className="ml-auto flex items-center gap-4">
           <Link
             href="/certificate"
             className="group inline-flex min-h-11 items-center gap-2 font-mono text-sm text-primary hover:underline"
@@ -73,7 +78,7 @@ export function CertificateSection() {
             All certificates
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
           </Link>
-          {!reduceMotion && (
+          {mounted && !reduceMotion && (
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
@@ -84,7 +89,7 @@ export function CertificateSection() {
               {playing ? "Pause" : "Play"}
             </button>
           )}
-        </div>
+        </ScrollReveal>
       </div>
 
       {/* Mobile: pure native horizontal swipe (zero JS rAF loop competing with iOS scroll) */}

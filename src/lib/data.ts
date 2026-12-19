@@ -1,5 +1,6 @@
 import projectsData from "../../public/projects.json";
 import certificatesData from "../../public/certificates.json";
+import experienceData from "../../public/experience.json";
 
 export interface Project {
   id: number;
@@ -24,6 +25,18 @@ export interface Certificate {
   image: string;
 }
 
+export interface Experience {
+  id: number;
+  role: string;
+  company: string;
+  employmentType: string;
+  location: string;
+  period: string;
+  current: boolean;
+  highlights: string[];
+  technologies: string[];
+}
+
 const slugify = (t: string) =>
   t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
@@ -32,6 +45,8 @@ export const projects: Project[] = (projectsData as Omit<Project, "slug">[]).map
 );
 
 export const certificates = certificatesData as Certificate[];
+
+export const experiences = experienceData as Experience[];
 
 export const getProjectBySlug = (slug: string) =>
   projects.find((p) => p.slug === slug);

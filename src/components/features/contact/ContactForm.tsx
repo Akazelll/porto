@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { Mail, Send, Github, Linkedin } from "lucide-react";
 import Link from "next/link";
@@ -14,6 +15,7 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 
 export function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
+  const reduceMotion = useReducedMotion();
 
   const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -46,7 +48,7 @@ export function ContactForm() {
         <div className="mt-14 grid gap-16 lg:grid-cols-2">
 
           {/* left — info */}
-          <ScrollReveal delay={0.05}>
+          <ScrollReveal variant="left" delay={0.05}>
             <div className="space-y-8">
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
                 Have an idea, a collaboration opportunity, or just want to chat? I&apos;m always open to interesting conversations and new projects.
@@ -55,7 +57,7 @@ export function ContactForm() {
               <div className="space-y-3">
                 <a
                   href="mailto:adamxraga@gmail.com"
-                  className="flex items-center gap-3 rounded-xl border border-border/60 bg-card px-5 py-4 transition hover:border-primary/40 hover:bg-primary/5"
+                  className="flex items-center gap-3 rounded-xl border border-border/60 bg-card px-5 py-4 transition-all duration-200 hover:translate-x-1 hover:border-primary/40 hover:bg-primary/5 motion-reduce:transition-none motion-reduce:hover:translate-x-0"
                 >
                   <Mail className="h-4 w-4 text-primary" />
                   <span className="font-mono text-sm text-foreground">adamxraga@gmail.com</span>
@@ -64,7 +66,7 @@ export function ContactForm() {
                   href="https://github.com/Akazelll"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-xl border border-border/60 bg-card px-5 py-4 transition hover:border-primary/40 hover:bg-primary/5"
+                  className="flex items-center gap-3 rounded-xl border border-border/60 bg-card px-5 py-4 transition-all duration-200 hover:translate-x-1 hover:border-primary/40 hover:bg-primary/5 motion-reduce:transition-none motion-reduce:hover:translate-x-0"
                 >
                   <Github className="h-4 w-4 text-primary" />
                   <span className="font-mono text-sm text-foreground">github.com/Akazelll</span>
@@ -73,7 +75,7 @@ export function ContactForm() {
                   href="https://www.linkedin.com/in/adamxraga"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-xl border border-border/60 bg-card px-5 py-4 transition hover:border-primary/40 hover:bg-primary/5"
+                  className="flex items-center gap-3 rounded-xl border border-border/60 bg-card px-5 py-4 transition-all duration-200 hover:translate-x-1 hover:border-primary/40 hover:bg-primary/5 motion-reduce:transition-none motion-reduce:hover:translate-x-0"
                 >
                   <Linkedin className="h-4 w-4 text-primary" />
                   <span className="font-mono text-sm text-foreground">linkedin.com/in/adamxraga</span>
@@ -83,7 +85,7 @@ export function ContactForm() {
           </ScrollReveal>
 
           {/* right — form */}
-          <ScrollReveal delay={0.1}>
+          <ScrollReveal variant="right" delay={0.1}>
             <form ref={form} onSubmit={sendEmail} className="space-y-5">
               <div className="grid gap-1.5">
                 <Label htmlFor="user_name" className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">Name</Label>
@@ -114,13 +116,16 @@ export function ContactForm() {
                   className="rounded-xl border-border/60 bg-card focus-visible:border-primary focus-visible:ring-primary/20"
                 />
               </div>
-              <button
+              <motion.button
                 type="submit"
-                className="glass-card inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-primary/40 px-6 py-3.5 text-sm font-semibold text-primary transition-colors duration-200 hover:border-primary/70 hover:bg-primary/10 active:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 motion-reduce:transition-none"
+                whileHover={reduceMotion ? undefined : { y: -2 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.985 }}
+                transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                className="glass-card inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full !border-primary/40 px-6 py-3.5 text-sm font-semibold text-primary transition-colors duration-200 hover:!border-primary/70 hover:bg-primary/10 active:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 motion-reduce:transition-none"
               >
                 <Send className="h-4 w-4" aria-hidden />
                 Send Message
-              </button>
+              </motion.button>
             </form>
           </ScrollReveal>
 

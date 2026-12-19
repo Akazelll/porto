@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 import { CustomCursor } from "@/components/shared/CustomCursor";
+import { ScrollProgressBar } from "@/components/shared/motion/ScrollProgressBar";
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -48,6 +49,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <ScrollProgressBar />
         <CustomCursor />
         {children}
         <Toaster />

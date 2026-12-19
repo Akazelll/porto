@@ -156,7 +156,9 @@ html { scrollbar-width: none; scroll-padding-top: 5.5rem; }
 html.custom-cursor,
 html.custom-cursor * { cursor: none !important; }
 html.custom-cursor input,
-html.custom-cursor textarea { cursor: text !important; }
+html.custom-cursor textarea,
+html.custom-cursor [contenteditable="true"] { cursor: text !important; }
+html.custom-cursor select { cursor: pointer !important; }
 
 /* print: browsers drop backgrounds/backdrop-filter, so force dark-on-white */
 @media print {

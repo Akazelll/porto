@@ -1,12 +1,17 @@
 import { AboutPage } from "@/components/features/about/AboutPage";
+import { ExperienceSection } from "@/components/features/experience/ExperienceSection";
 import { SkillsSection } from "@/components/features/skills/SkillsSection";
+import { GitHubActivitySection } from "@/components/features/github/GitHubActivitySection";
 import { CertificateSection } from "@/components/features/certificates/CertificateSection";
 import { ContactForm } from "@/components/features/contact/ContactForm";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/features/hero/HeroSection";
+import { AnimatedGreeting } from "@/components/features/intro/AnimatedGreeting";
+import { IntroProvider } from "@/components/features/intro/IntroProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { ProjectPage } from "@/components/features/projects/ProjectPage";
 import { MarqueeBand } from "@/components/shared/MarqueeBand";
+import { getGitHubActivity } from "@/lib/github";
 
 // Original (non-fork) public repos on GitHub, refreshed at build + revalidated daily; failed fetch → null (stat hidden, never a fake number)
 async function getPublicRepoCount(): Promise<number | null> {
@@ -29,21 +34,29 @@ async function getPublicRepoCount(): Promise<number | null> {
 }
 
 export default async function Home() {
-  const repoCount = await getPublicRepoCount();
+  const [repoCount, githubActivity] = await Promise.all([
+    getPublicRepoCount(),
+    getGitHubActivity(),
+  ]);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-background">
-      <Navbar />
-      <main id="main" tabIndex={-1} className="flex-grow">
-        <HeroSection repoCount={repoCount} />
-        <AboutPage />
-        <SkillsSection />
-        <ProjectPage />
-        <MarqueeBand />
-        <CertificateSection />
-        <ContactForm />
-      </main>
-      <Footer />
-    </div>
+    <IntroProvider>
+      <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background">
+        <AnimatedGreeting />
+        <Navbar />
+        <main id="main" tabIndex={-1} className="flex-grow">
+          <HeroSection repoCount={repoCount} />
+          <AboutPage />
+          <ExperienceSection />
+          <SkillsSection />
+          <GitHubActivitySection data={githubActivity} />
+          <ProjectPage />
+          <MarqueeBand />
+          <CertificateSection />
+          <ContactForm />
+        </main>
+        <Footer />
+      </div>
+    </IntroProvider>
   );
 }

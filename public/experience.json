@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "role": "Head Division Developer",
+    "company": "Bengkel Koding",
+    "employmentType": "Leadership",
+    "location": "Semarang, Indonesia",
+    "period": "Sep 2026 - Present",
+    "current": true,
+    "highlights": [
+      "Lead technical direction and engineering workflows for the Developer Division on the LMS Bengkel Koding platform (UDINUS).",
+      "Architect and build the Portal Alumni Bengkod REST API covering LMS-linked account claims, tracer study analytics, showcase publishing, P2P gigs and referrals, and server-side CV PDF export.",
+      "Maintain release quality through automated Pest tests, OpenAPI documentation via Scramble, realtime notifications with Laravel Reverb, and shared architecture standards."
+    ],
+    "technologies": ["Laravel", "PHP", "Next.js", "TypeScript", "MySQL", "Laravel Reverb", "Pest", "Scramble"]
+  },
+  {
+    "id": 2,
+    "role": "IT Support",
+    "company": "Hotel Horison Kota Lama Semarang",
+    "employmentType": "Internship",
+    "location": "Semarang, Indonesia",
+    "period": "Jul 2023 - Dec 2023",
+    "current": false,
+    "highlights": [
+      "Handled scheduled software updates, OS upgrades, and routine workstation maintenance across company computers.",
+      "Managed network services including design, installation, and ongoing maintenance alongside Wi-Fi connectivity diagnosis.",
+      "Coordinated hardware upgrades and inspected computer components and peripherals to improve operational efficiency."
+    ],
+    "technologies": ["MikroTik", "Networking", "Hardware Diagnostics", "OS Maintenance"]
+  }
+]

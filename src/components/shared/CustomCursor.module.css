@@ -3,35 +3,203 @@
   inset: 0;
   z-index: 9999;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.layerVisible {
+  opacity: 1;
+}
+
+.dot,
+.halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
 }
 
 .dot {
-  position: absolute;
-  top: 0;
-  left: 0;
+  z-index: 2;
+}
+
+.halo {
+  z-index: 1;
+}
+
+.dotCore {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 9999px;
   background-color: #f5f7fa;
+  box-shadow: 0 0 8px rgb(0 229 255 / 0.45);
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.16s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.ring {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1.5px solid rgb(0 229 255 / 0.6);
-  transition: background-color 0.2s, border-color 0.2s;
+.dotPressed {
+  transform: translate(-50%, -50%) scale(0.68);
 }
 
-.ringHover {
-  border-color: #00e5ff;
-  background-color: rgb(0 229 255 / 0.12);
+.dotHidden {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
 }
 
-/* over light surfaces ([data-adaptive-surface]): invert to dark ink */
-.layerDark .dot { background-color: #101418; }
-.layerDark .ring { border-color: rgb(16 20 24 / 0.45); }
-.layerDark .ringHover { border-color: #0e7490; background-color: rgb(14 116 144 / 0.12); }
+.haloBody {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  min-width: 24px;
+  max-width: 24px;
+  height: 24px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.16) 0%,
+    rgb(10 14 18 / 0.22) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.42),
+    inset 0 -1px 0 rgb(0 229 255 / 0.14),
+    0 4px 14px rgb(0 0 0 / 0.28);
+  backdrop-filter: blur(8px) saturate(150%);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    min-width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
+}
+
+.haloHover {
+  min-width: 34px;
+  max-width: 34px;
+  height: 34px;
+  border-color: rgb(0 229 255 / 0.58);
+  background: linear-gradient(
+    180deg,
+    rgb(0 229 255 / 0.22) 0%,
+    rgb(10 14 18 / 0.26) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.48),
+    0 0 16px rgb(0 229 255 / 0.22),
+    0 6px 18px rgb(0 0 0 / 0.32);
+}
+
+.haloPill {
+  min-width: 62px;
+  max-width: 144px;
+  height: 28px;
+  padding: 0 11px;
+  border-color: rgb(0 229 255 / 0.5);
+  background: linear-gradient(
+    180deg,
+    rgb(22 30 38 / 0.84) 0%,
+    rgb(10 14 18 / 0.88) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.34),
+    inset 0 -1px 0 rgb(0 229 255 / 0.18),
+    0 8px 22px rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(12px) saturate(165%);
+  -webkit-backdrop-filter: blur(12px) saturate(165%);
+}
+
+.haloPressed {
+  transform: translate(-50%, -50%) scale(0.84);
+}
+
+.haloSuppressed {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+.pillLabel {
+  max-width: 0;
+  overflow: hidden;
+  color: #f5f7fa;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    max-width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.16s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.haloPill .pillLabel {
+  max-width: 120px;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Over light [data-adaptive-surface] panels (#f2f2f0 Hero, #00e5ff Marquee) */
+.layerDark .dotCore {
+  background-color: #101418;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+
+.layerDark .haloBody {
+  border-color: rgb(16 20 24 / 0.28);
+  background: linear-gradient(
+    180deg,
+    rgb(16 20 24 / 0.16) 0%,
+    rgb(16 20 24 / 0.08) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 4px 12px rgb(16 20 24 / 0.14);
+}
+
+.layerDark .haloHover {
+  border-color: rgb(14 116 144 / 0.65);
+  background: linear-gradient(
+    180deg,
+    rgb(16 20 24 / 0.22) 0%,
+    rgb(14 116 144 / 0.16) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.42),
+    0 4px 14px rgb(16 20 24 / 0.18);
+}
+
+.layerDark .haloPill {
+  border-color: rgb(16 20 24 / 0.45);
+  background: linear-gradient(
+    180deg,
+    rgb(16 20 24 / 0.88) 0%,
+    rgb(16 20 24 / 0.94) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    0 8px 20px rgb(16 20 24 / 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    display: none;
+  }
+}

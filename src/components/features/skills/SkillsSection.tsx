@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import ScrollReveal from "@/components/shared/ScrollReveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { cn } from "@/lib/utils";
@@ -86,53 +86,74 @@ export function SkillsSection() {
         <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-center lg:gap-16">
           {/* numbered list */}
           <div>
-            {layers.map((layer, i) => (
-              <ScrollReveal key={layer.label} delay={i * 0.05}>
-                <button
-                  type="button"
-                  onMouseEnter={() => setActive(i)}
-                  onMouseLeave={() => setActive(null)}
-                  onFocus={() => setActive(i)}
-                  onBlur={() => setActive(null)}
-                  aria-pressed={active === i}
-                  className="w-full border-t border-white/10 py-6 text-left last:border-b focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60"
-                >
-                  <div className="flex items-baseline gap-5">
-                    <span
-                      className={cn(
-                        "font-mono text-sm transition-colors duration-300 motion-reduce:transition-none",
-                        active === i ? "text-primary" : "text-muted-foreground"
-                      )}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3
-                      className={cn(
-                        "font-display text-2xl font-bold tracking-tight transition-colors duration-300 motion-reduce:transition-none sm:text-3xl",
-                        active === i ? "text-primary" : "text-foreground"
-                      )}
-                    >
-                      {layer.label}
-                    </h3>
-                  </div>
-                  <div
-                    className={cn(
-                      "mt-3 flex flex-wrap gap-2 pl-9 transition-opacity duration-300 motion-reduce:transition-none",
-                      active !== null && active !== i ? "opacity-30" : "opacity-100"
-                    )}
+            {layers.map((layer, i) => {
+              const isSelected = active === i;
+              return (
+                <ScrollReveal key={layer.label} variant="left" delay={i * 0.05}>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setActive(i)}
+                    onMouseLeave={() => setActive(null)}
+                    onFocus={() => setActive(i)}
+                    onBlur={() => setActive(null)}
+                    aria-pressed={isSelected}
+                    className="relative w-full border-t border-white/10 py-6 pl-3 text-left last:border-b focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60"
                   >
-                    {layer.items.map((item) => (
+                    {isSelected && !reduceMotion && (
+                      <motion.span
+                        layoutId="skill-active-rail"
+                        transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                        className="absolute bottom-4 left-0 top-4 w-[3px] rounded-full bg-primary"
+                      />
+                    )}
+                    <div className="flex items-baseline gap-5">
                       <span
-                        key={item}
-                        className="rounded-md border border-white/10 bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground"
+                        className={cn(
+                          "font-mono text-sm transition-colors duration-300 motion-reduce:transition-none",
+                          isSelected ? "text-primary" : "text-muted-foreground"
+                        )}
                       >
-                        {item}
+                        {String(i + 1).padStart(2, "0")}
                       </span>
-                    ))}
-                  </div>
-                </button>
-              </ScrollReveal>
-            ))}
+                      <h3
+                        className={cn(
+                          "font-display text-2xl font-bold tracking-tight transition-colors duration-300 motion-reduce:transition-none sm:text-3xl",
+                          isSelected ? "text-primary" : "text-foreground"
+                        )}
+                      >
+                        {layer.label}
+                      </h3>
+                    </div>
+                    <div
+                      className={cn(
+                        "mt-3 flex flex-wrap gap-2 pl-9 transition-opacity duration-300 motion-reduce:transition-none",
+                        active !== null && !isSelected ? "opacity-30" : "opacity-100"
+                      )}
+                    >
+                      {layer.items.map((item) => (
+                        <motion.span
+                          key={item}
+                          animate={
+                            !reduceMotion && isSelected
+                              ? { y: -2, scale: 1.03 }
+                              : { y: 0, scale: 1 }
+                          }
+                          transition={{ type: "spring", stiffness: 340, damping: 24 }}
+                          className={cn(
+                            "rounded-md border bg-background px-2.5 py-1 font-mono text-xs transition-colors",
+                            isSelected
+                              ? "border-primary/40 text-foreground"
+                              : "border-white/10 text-muted-foreground"
+                          )}
+                        >
+                          {item}
+                        </motion.span>
+                      ))}
+                    </div>
+                  </button>
+                </ScrollReveal>
+              );
+            })}
           </div>
 
           {/* interactive 3D model — desktop only, chunk never fetched on mobile */}
