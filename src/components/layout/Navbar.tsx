@@ -157,9 +157,7 @@ export function Navbar() {
   const isCompactDock = isScrolledDown;
 
   const leftLinks = navigationItems.filter((i) => ["About", "Experience", "Skills"].includes(i.name));
-  const rightLinks = ["Projects", "GitHub", "Contact"]
-    .map((name) => navigationItems.find((i) => i.name === name))
-    .filter((i): i is { name: string; href: string } => Boolean(i));
+  const rightLinks = navigationItems.filter((i) => ["GitHub", "Projects", "Contact"].includes(i.name));
 
   const NavLink = ({
     item,

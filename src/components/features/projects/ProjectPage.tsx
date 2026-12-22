@@ -3,11 +3,9 @@ import { ArrowRight } from "lucide-react";
 import { projects } from "@/lib/data";
 import ScrollReveal from "@/components/shared/ScrollReveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { ProjectCard } from "./ProjectCard";
+import { ProjectCoverflow } from "./ProjectCoverflow";
 
 export function ProjectPage() {
-  const featured = projects.slice(0, 3);
-
   return (
     <section id="projects" className="py-24 sm:py-32">
       <div className="mx-auto w-full max-w-7xl px-6 lg:px-16">
@@ -30,11 +28,7 @@ export function ProjectPage() {
           </ScrollReveal>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
-          ))}
-        </div>
+        <ProjectCoverflow projects={projects} />
       </div>
     </section>
   );

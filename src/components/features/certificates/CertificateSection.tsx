@@ -1,135 +1,157 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { useCallback, useRef, useState } from "react";
+import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Maximize2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/shared/ScrollReveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { certificates, type Certificate } from "@/lib/data";
+import { certificates } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { CertificateLightbox } from "./CertificateLightbox";
 
-function CertificateItem({ cert }: { cert: Certificate }) {
-  return (
-    <div className="glass-card-subtle overflow-hidden rounded-2xl transition-colors duration-300 hover:border-white/20 motion-reduce:transition-none">
-      <div className="aspect-video overflow-hidden">
-        <Image
-          src={cert.image}
-          alt={cert.title}
-          width={400}
-          height={225}
-          className="h-full w-full object-cover transition duration-500 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
-          draggable={false}
-        />
-      </div>
-      <div className="p-4">
-        <h3 className="line-clamp-1 font-display text-sm font-semibold text-foreground">
-          {cert.title}
-        </h3>
-        <p className="mt-0.5 font-mono text-xs text-muted-foreground">
-          {cert.issuer}
-        </p>
-      </div>
-    </div>
-  );
+function getBentoTileClass(index: number) {
+  if (index === 0) {
+    return "sm:col-span-2 lg:col-span-2 lg:row-span-2 aspect-[16/10] lg:aspect-auto lg:h-full";
+  }
+  if (index === 5) {
+    return "sm:col-span-2 lg:col-span-2 aspect-[16/10] lg:aspect-auto lg:h-full";
+  }
+  return "aspect-[16/10]";
 }
 
 export function CertificateSection() {
-  const allCertificates = [...certificates, ...certificates];
-  const reduceMotion = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-  const [playing, setPlaying] = useState(true);
-  const [inView, setInView] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const reduceMotion = useReducedMotion() ?? false;
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Pause desktop marquee off-screen so GPU stays idle during page scroll
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: "120px 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const marqueeRunning = !reduceMotion && playing && inView;
+  const handleClose = useCallback(() => {
+    const idx = selectedIndex;
+    setSelectedIndex(null);
+    if (idx !== null) {
+      requestAnimationFrame(() => triggerRefs.current[idx]?.focus());
+    }
+  }, [selectedIndex]);
 
   return (
-    <section id="certificates" ref={sectionRef} className="py-24 sm:py-32">
-      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-x-6 gap-y-2 px-6 lg:px-16">
-        <ScrollReveal variant="left">
-          <SectionHeading
-            eyebrow="Certificates"
-            title="Courses & achievements."
-          />
-        </ScrollReveal>
-        <ScrollReveal variant="right" delay={0.08} className="ml-auto flex items-center gap-4">
-          <Link
-            href="/certificate"
-            className="group inline-flex min-h-11 items-center gap-2 font-mono text-sm text-primary hover:underline"
-          >
-            All certificates
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-          </Link>
-          {mounted && !reduceMotion && (
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Pause carousel" : "Play carousel"}
-              className="hidden min-h-11 shrink-0 items-center gap-2 rounded-lg border border-border/60 px-4 font-mono text-xs text-muted-foreground transition hover:border-primary/40 hover:text-primary md:inline-flex"
+    <section id="certificates" className="py-24 sm:py-32">
+      <div className="mx-auto w-full max-w-7xl px-6 lg:px-16">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <ScrollReveal variant="left">
+            <SectionHeading
+              eyebrow="Certificates"
+              title="Courses & achievements."
+            />
+          </ScrollReveal>
+          <ScrollReveal variant="right" delay={0.08} className="ml-auto">
+            <Link
+              href="/certificate"
+              className="group inline-flex min-h-11 items-center gap-2 font-mono text-sm text-primary hover:underline focus-visible:rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              {playing ? "Pause" : "Play"}
-            </button>
-          )}
-        </ScrollReveal>
-      </div>
-
-      {/* Mobile: pure native horizontal swipe (zero JS rAF loop competing with iOS scroll) */}
-      <div
-        role="region"
-        aria-label="Certificates carousel"
-        tabIndex={0}
-        className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/50 md:hidden"
-      >
-        {certificates.map((cert) => (
-          <div key={cert.id} className="w-[280px] shrink-0 snap-start sm:w-[320px]">
-            <CertificateItem cert={cert} />
-          </div>
-        ))}
-      </div>
-
-      {/* Desktop: GPU-composited CSS marquee paused off-screen and on hover/focus */}
-      <div
-        role="region"
-        aria-label="Certificates marquee"
-        tabIndex={0}
-        className="group mt-12 hidden overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/50 md:block"
-      >
-        <div
-          className={cn(
-            "flex w-max will-change-transform group-hover:[animation-play-state:paused] group-focus-visible:[animation-play-state:paused]",
-            !reduceMotion && "animate-[marquee_42s_linear_infinite]"
-          )}
-          style={{ animationPlayState: marqueeRunning ? "running" : "paused" }}
-        >
-          {allCertificates.map((cert, index) => (
-            <div
-              key={`${cert.id}-${index}`}
-              aria-hidden={index >= certificates.length || undefined}
-              className="w-[340px] shrink-0 px-3 lg:w-[400px]"
-            >
-              <CertificateItem cert={cert} />
-            </div>
-          ))}
+              All certificates
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+            </Link>
+          </ScrollReveal>
         </div>
+
+        <LayoutGroup id="certificates-bento-gallery">
+          <div
+            onMouseLeave={() => setHoveredId(null)}
+            className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5"
+          >
+            {certificates.map((cert, index) => {
+              const isSelected = selectedIndex === index;
+              const isDimmed = hoveredId !== null && hoveredId !== cert.id;
+              const isFeatured = index === 0 || index === 5;
+              const tileClass = getBentoTileClass(index);
+
+              if (isSelected) {
+                return (
+                  <div
+                    key={cert.id}
+                    aria-hidden
+                    className={cn(tileClass, "invisible rounded-2xl")}
+                  />
+                );
+              }
+
+              return (
+                <motion.button
+                  key={cert.id}
+                  ref={(el) => {
+                    triggerRefs.current[index] = el;
+                  }}
+                  type="button"
+                  layoutId={reduceMotion ? undefined : `bento-cert-${cert.id}`}
+                  data-cursor="PREVIEW"
+                  onClick={() => {
+                    setHoveredId(null);
+                    setSelectedIndex(index);
+                  }}
+                  onMouseEnter={() => setHoveredId(cert.id)}
+                  animate={{
+                    opacity: isDimmed ? 0.48 : 1,
+                    scale: reduceMotion ? 1 : isDimmed ? 0.985 : 1,
+                  }}
+                  transition={
+                    reduceMotion
+                      ? { duration: 0.15 }
+                      : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
+                  }
+                  aria-label={`Preview ${cert.title} certificate`}
+                  className={cn(
+                    tileClass,
+                    "glass-card-subtle group relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 text-left transition-colors duration-300 hover:border-primary/50 focus-visible:border-primary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 motion-reduce:transition-none",
+                  )}
+                >
+                  <Image
+                    src={cert.image}
+                    alt={cert.title}
+                    fill
+                    priority={index < 2}
+                    sizes={
+                      isFeatured
+                        ? "(max-width: 640px) 92vw, (max-width: 1024px) 92vw, 46vw"
+                        : "(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 23vw"
+                    }
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    draggable={false}
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a0e]/95 via-[#070a0e]/50 via-45% to-transparent" />
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white/85 opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" />
+                  </span>
+                  <div className={cn("relative z-10 flex h-full flex-col justify-end", index === 0 ? "p-5 sm:p-6" : "p-4")}>
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-primary/95">
+                      {cert.issuer}
+                    </p>
+                    <h3
+                      className={cn(
+                        "mt-1 line-clamp-2 font-display font-semibold leading-snug tracking-tight text-white transition-colors duration-200 group-hover:text-primary motion-reduce:transition-none",
+                        index === 0 ? "text-base sm:text-xl" : "text-sm sm:text-[15px]",
+                      )}
+                    >
+                      {cert.title}
+                    </h3>
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
+
+          <CertificateLightbox
+            certificates={certificates}
+            selectedIndex={selectedIndex}
+            reduceMotion={reduceMotion}
+            onClose={handleClose}
+            onSelectIndex={setSelectedIndex}
+          />
+        </LayoutGroup>
       </div>
     </section>
   );
