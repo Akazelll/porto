@@ -3,17 +3,26 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import ScrollReveal from "@/components/shared/ScrollReveal";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { ProjectCard } from "@/components/features/projects/ProjectCard";
 import { projects } from "@/lib/data";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Projects",
-  description: "Selected web, ML, and systems projects by Adam Raga: full-stack case studies.",
-};
+  description: "Selected web, ML, and systems projects by Adam Raga (Akazelll): full-stack case studies.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+        ])}
+      />
       <Navbar />
       <main id="main" tabIndex={-1} className="flex-grow py-24 sm:py-32">
         <div className="mx-auto w-full max-w-7xl px-6 lg:px-16">

@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 import { CustomCursor } from "@/components/shared/CustomCursor";
 import { ScrollProgressBar } from "@/components/shared/motion/ScrollProgressBar";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -16,13 +17,53 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://akazelll.my.id"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Raga's Portfolio",
-    template: "%s · Raga's Portfolio",
+    default: SITE_TITLE,
+    template: `%s · ${SITE_NAME}`,
   },
-  description: "Raga (Adam Raga), Full Stack Developer: fast, maintainable web apps from database schema to interface.",
+  description: SITE_DESCRIPTION,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  keywords: [
+    "Adam Raga",
+    "Akazelll",
+    "Adam Raga Developer",
+    "Full Stack Developer",
+    "Full Stack Developer Semarang",
+    "UDINUS",
+    "Bengkel Koding",
+    "Next.js",
+    "Laravel",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
 };
 
 export const viewport: Viewport = {

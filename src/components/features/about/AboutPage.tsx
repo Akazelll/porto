@@ -25,10 +25,10 @@ export function AboutPage() {
                 <span className="text-primary">Readable code</span> in between.
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-                I build web applications that balance performance, readability, and day-to-day usability. My workflow emphasises clean architecture, reusable components, and strong product collaboration.
+                I&apos;m Adam Raga (Akazelll), a Full Stack Developer in Semarang, Indonesia, and Head Division Developer at Bengkel Koding, Universitas Dian Nuswantoro (UDINUS).
               </p>
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Whether it&apos;s a complex backend system or a pixel-perfect UI, I care about the full picture: from database schema to animation curve.
+                I build Next.js and Laravel applications that stay fast in production and readable across every layer, from database schema to interface.
               </p>
 
               <div className="flex flex-wrap gap-2 pt-2">
@@ -52,7 +52,7 @@ export function AboutPage() {
                   <ParallaxLayer yRange={[-12, 12]} className="shrink-0">
                     <PhotoFrame
                       src="/images/profilepicture-about.jpg"
-                      alt="Adam Raga"
+                      alt="Portrait of Adam Raga, Full Stack Developer in Semarang"
                       sizes="(max-width: 640px) 40vw, 160px"
                       className="aspect-[3/4] w-32 sm:w-40"
                     />

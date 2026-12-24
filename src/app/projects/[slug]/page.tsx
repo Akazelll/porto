@@ -5,12 +5,15 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 
 import { projects, getProjectBySlug, getAdjacentProjects } from "@/lib/data";
+import { buildProjectJsonLd, SITE_NAME } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { JsonLd } from "@/components/shared/JsonLd";
 import ScrollReveal from "@/components/shared/ScrollReveal";
 import { ParallaxLayer } from "@/components/shared/motion/ParallaxLayer";
+import { ProjectAdjacentNav } from "@/components/features/projects/ProjectAdjacentNav";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -24,15 +27,23 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project not found" };
+  const path = `/projects/${project.slug}`;
   return {
     title: project.title,
     description: project.description,
+    alternates: { canonical: path },
     openGraph: {
-      title: `${project.title} · Raga's Portfolio`,
+      title: `${project.title} · ${SITE_NAME}`,
       description: project.description,
+      url: path,
       images: [{ url: project.image, alt: project.title }],
     },
-    twitter: { card: "summary_large_image", title: project.title, description: project.description },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} · ${SITE_NAME}`,
+      description: project.description,
+      images: [project.image],
+    },
   };
 }
 
@@ -50,6 +61,7 @@ export default async function ProjectDetailPage({
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background">
+      <JsonLd data={buildProjectJsonLd(project)} />
       <Navbar />
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-grow px-6 py-20 sm:py-28 lg:px-16">
         <Link
@@ -193,34 +205,7 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* prev / next loop — feeds the micro-goal (one detail → easy second) */}
-        <nav className="mt-16 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-2">
-          {prev && (
-            <Link
-              href={`/projects/${prev.slug}`}
-              className="glass-card-subtle group flex flex-col rounded-2xl p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              <span className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
-                ← Previous
-              </span>
-              <span className="mt-1 font-display text-lg font-semibold text-foreground transition-colors group-hover:text-primary motion-reduce:transition-none">
-                {prev.title}
-              </span>
-            </Link>
-          )}
-          {next && (
-            <Link
-              href={`/projects/${next.slug}`}
-              className="glass-card-subtle group flex flex-col items-end rounded-2xl p-5 text-right transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:col-start-2 sm:row-start-1"
-            >
-              <span className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
-                Next →
-              </span>
-              <span className="mt-1 font-display text-lg font-semibold text-foreground transition-colors group-hover:text-primary motion-reduce:transition-none">
-                {next.title}
-              </span>
-            </Link>
-          )}
-        </nav>
+        <ProjectAdjacentNav prev={prev} next={next} />
       </main>
       <Footer />
     </div>

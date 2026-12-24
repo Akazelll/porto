@@ -44,32 +44,34 @@ export function HeroSection({ repoCount }: { repoCount: number | null }) {
             style={reduceMotion ? undefined : { y: headingScrollY }}
             className="relative mx-auto max-w-3xl text-center"
           >
-            <motion.div {...fadeUp(0.04, -12)} className="flex items-center justify-center">
-              <span className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-panel-muted">
-                Adam Raga · Full Stack Developer
-              </span>
-            </motion.div>
+            <h1 className="relative">
+              <motion.span {...fadeUp(0.04, -12)} className="flex items-center justify-center">
+                <span className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-panel-muted">
+                  Adam Raga · Full Stack Developer
+                </span>
+              </motion.span>
 
-            <h1 className="relative mt-4 font-display text-4xl font-bold leading-[1.08] tracking-tight text-panel-foreground sm:text-5xl lg:text-6xl">
-              <span className="block overflow-hidden">
-                <motion.span
-                  initial={false}
-                  animate={reduceMotion || ready ? { y: "0%", opacity: 1 } : { y: "105%", opacity: 0 }}
-                  transition={{ duration: 0.68, delay: ready ? 0.1 : 0, ease: APPLE_EASE }}
-                  className="block"
-                >
-                  Building web that feels
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden">
-                <motion.span
-                  initial={false}
-                  animate={reduceMotion || ready ? { y: "0%", opacity: 1 } : { y: "105%", opacity: 0 }}
-                  transition={{ duration: 0.68, delay: ready ? 0.18 : 0, ease: APPLE_EASE }}
-                  className="block"
-                >
-                  as good as it works.
-                </motion.span>
+              <span className="mt-4 block font-display text-4xl font-bold leading-[1.08] tracking-tight text-panel-foreground sm:text-5xl lg:text-6xl">
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={false}
+                    animate={reduceMotion || ready ? { y: "0%", opacity: 1 } : { y: "105%", opacity: 0 }}
+                    transition={{ duration: 0.68, delay: ready ? 0.1 : 0, ease: APPLE_EASE }}
+                    className="block"
+                  >
+                    Building web that feels
+                  </motion.span>
+                </span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={false}
+                    animate={reduceMotion || ready ? { y: "0%", opacity: 1 } : { y: "105%", opacity: 0 }}
+                    transition={{ duration: 0.68, delay: ready ? 0.18 : 0, ease: APPLE_EASE }}
+                    className="block"
+                  >
+                    as good as it works.
+                  </motion.span>
+                </span>
               </span>
             </h1>
           </motion.div>
