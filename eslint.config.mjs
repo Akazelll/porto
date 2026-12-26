@@ -12,6 +12,29 @@ const compat = new FlatCompat({
 const eslintConfig = [
   { ignores: [".next/**", "node_modules/**"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/components/ui/apple-tahoe-liquid-glass-button.tsx"],
+    rules: {
+      "max-lines": ["error", { max: 200, skipBlankLines: false, skipComments: false }],
+    },
+  },
+  {
+    files: ["src/app/**/*.{ts,tsx}", "src/features/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/features/*/*"],
+              message: "Import from the feature public API (@/features/<name>) instead of deep internal paths.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ];
 
 export default eslintConfig;

@@ -1531,7 +1531,7 @@ function mergeRefs<T>(...refs: Array<React.Ref<T> | undefined>) {
 // as its first children.
 // --------------------------------------------------------------------------
 
-type AnyProps = Record<string, any>;
+type AnyProps = Record<string, unknown>;
 
 function renderSurface(
   asChild: boolean | undefined,
@@ -1546,21 +1546,29 @@ function renderSurface(
     const merged: AnyProps = { ...props, ...childProps };
     // Compose event handlers: child's runs first, then ours.
     for (const key of Object.keys(props)) {
-      if (/^on[A-Z]/.test(key) && typeof props[key] === "function" && typeof childProps[key] === "function") {
+      const ownHandler = props[key];
+      const childHandler = childProps[key];
+      if (/^on[A-Z]/.test(key) && typeof ownHandler === "function" && typeof childHandler === "function") {
         merged[key] = (...args: unknown[]) => {
-          childProps[key](...args);
-          props[key](...args);
+          (childHandler as (...a: unknown[]) => void)(...args);
+          (ownHandler as (...a: unknown[]) => void)(...args);
         };
       }
     }
-    merged.className = cn(props.className, childProps.className);
-    merged.style = { ...props.style, ...childProps.style };
+    merged.className = cn(
+      props.className as string | undefined,
+      childProps.className as string | undefined
+    );
+    merged.style = {
+      ...(props.style as React.CSSProperties | undefined),
+      ...(childProps.style as React.CSSProperties | undefined),
+    };
     // React 19 exposes ref as a prop; earlier versions keep it on the element.
     const childRef =
-      childProps.ref ??
+      (childProps.ref as React.Ref<unknown> | undefined) ??
       (parseInt(React.version, 10) >= 19 ? undefined : (child as unknown as { ref?: React.Ref<unknown> }).ref);
-    merged.ref = mergeRefs(props.ref, childRef);
-    return React.cloneElement(child, merged, layers, childProps.children);
+    merged.ref = mergeRefs(props.ref as React.Ref<unknown> | undefined, childRef);
+    return React.cloneElement(child, merged, layers, childProps.children as React.ReactNode);
   }
   return React.createElement(tag, props, layers, children);
 }
@@ -1681,20 +1689,23 @@ export interface LiquidGlassViewportProps extends React.HTMLAttributes<HTMLDivEl
 
 /** Not needed any more: glass refracts whatever is behind it. */
 export const LiquidGlassViewport = React.forwardRef<HTMLDivElement, LiquidGlassViewportProps>(
-  ({ bgImage, fallbackMode: _fallbackMode, className, style, children, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn("relative h-full w-full overflow-hidden bg-black", className)}
-      style={
-        bgImage
-          ? { backgroundImage: `url(${bgImage})`, backgroundSize: "cover", backgroundPosition: "center", ...style }
-          : style
-      }
-      {...props}
-    >
-      {children}
-    </div>
-  )
+  ({ bgImage, fallbackMode, className, style, children, ...props }, ref) => {
+    void fallbackMode;
+    return (
+      <div
+        ref={ref}
+        className={cn("relative h-full w-full overflow-hidden bg-black", className)}
+        style={
+          bgImage
+            ? { backgroundImage: `url(${bgImage})`, backgroundSize: "cover", backgroundPosition: "center", ...style }
+            : style
+        }
+        {...props}
+      >
+        {children}
+      </div>
+    );
+  }
 );
 LiquidGlassViewport.displayName = "LiquidGlassViewport";
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { Project } from "./data";
+import type { Project } from "@/features/projects";
 
 export const SITE_URL = "https://adamxraga.cv";
 export const SITE_NAME = "Adam Raga";
