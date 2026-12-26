@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import { LOGO_BODY_PATH, LOGO_TIP_PATH } from "@/components/shared/BrandLogo";
 
 export const alt = "Adam Raga · Full Stack Developer";
 export const size = { width: 1200, height: 630 };
@@ -46,6 +47,10 @@ export default async function OpenGraphImage() {
               color: "#00e5ff",
             }}
           >
+            <svg viewBox="0 0 64 64" width={28} height={28}>
+              <path d={LOGO_TIP_PATH} fill="#00e5ff" />
+              <path d={LOGO_BODY_PATH} fill="#f4f8fa" />
+            </svg>
             <span>adamxraga.cv</span>
           </div>
 

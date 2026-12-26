@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import ScrollReveal from "@/components/shared/ScrollReveal";
 import { MagneticItem } from "@/components/shared/motion/MagneticItem";
 
@@ -10,6 +11,7 @@ export function Footer() {
     <footer className="border-t border-border/60 bg-background">
       <ScrollReveal variant="up" className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-6 pt-8 pb-28 sm:flex-row md:pb-8 lg:px-16">
         <div className="flex items-center gap-2">
+          <BrandLogo className="h-4 w-4 shrink-0" />
           <span className="font-display text-sm font-semibold text-foreground">
             Raga<span className="text-primary">.</span>
           </span>

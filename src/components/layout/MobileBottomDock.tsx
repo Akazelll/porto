@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
-import { Award, Briefcase, FolderKanban, Home, Mail } from "lucide-react";
+import { Award, Briefcase, FolderKanban, Mail } from "lucide-react";
 import { motion } from "framer-motion";
+import { HomeBladeIcon } from "@/components/shared/BrandLogo";
 import { LiquidGlass } from "@/components/ui/apple-tahoe-liquid-glass-button";
 import { startSmoothScrollToTop } from "@/lib/smoothScroll";
 import { cn } from "@/lib/utils";
@@ -82,11 +83,19 @@ export function MobileBottomDock({
     });
   };
 
+  const isHomeActive = pathname === "/" && activeSection === "";
   const tabs = [
-    { label: "Home", ariaLabel: "Home", href: "/", icon: Home, active: pathname === "/" && activeSection === "", onClick: handleHomeClick },
-    { label: "Exp", ariaLabel: "Experience", href: "/#experience", icon: Briefcase, active: pathname === "/" && activeSection === "experience", onClick: stopAndNavigate },
-    { label: "Projects", ariaLabel: "Projects", href: "/projects", icon: FolderKanban, active: pathname.startsWith("/projects") || (pathname === "/" && activeSection === "projects"), onClick: stopAndNavigate },
-    { label: "Certs", ariaLabel: "Certificates", href: "/certificate", icon: Award, active: pathname.startsWith("/certificate") || (pathname === "/" && activeSection === "certificates"), onClick: stopAndNavigate },
+    {
+      label: "Home",
+      ariaLabel: "Home",
+      href: "/",
+      icon: <HomeBladeIcon onLight={onLightBottom} className={cn("h-[18px] w-[18px] shrink-0 transition-opacity", !isHomeActive && "opacity-80")} />,
+      active: isHomeActive,
+      onClick: handleHomeClick,
+    },
+    { label: "Exp", ariaLabel: "Experience", href: "/#experience", icon: <Briefcase className="h-[18px] w-[18px] shrink-0" aria-hidden />, active: pathname === "/" && activeSection === "experience", onClick: stopAndNavigate },
+    { label: "Projects", ariaLabel: "Projects", href: "/projects", icon: <FolderKanban className="h-[18px] w-[18px] shrink-0" aria-hidden />, active: pathname.startsWith("/projects") || (pathname === "/" && activeSection === "projects"), onClick: stopAndNavigate },
+    { label: "Certs", ariaLabel: "Certificates", href: "/certificate", icon: <Award className="h-[18px] w-[18px] shrink-0" aria-hidden />, active: pathname.startsWith("/certificate") || (pathname === "/" && activeSection === "certificates"), onClick: stopAndNavigate },
   ];
 
   const focusRing = onLightBottom ? "focus-visible:ring-panel-foreground" : "focus-visible:ring-primary";
@@ -104,57 +113,54 @@ export function MobileBottomDock({
             isCompactDock ? "w-[min(216px,calc(100vw-6.75rem))]" : "w-[min(296px,calc(100vw-7.75rem))]"
           )}
         >
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            return (
-              <Link
-                key={tab.ariaLabel}
-                href={tab.href}
-                aria-label={tab.ariaLabel}
-                aria-current={tab.active ? "page" : undefined}
-                onClick={tab.onClick}
-                className={cn(
-                  "relative z-0 flex flex-col items-center justify-center rounded-full transition-[height,padding,color] focus-visible:outline-none focus-visible:ring-2",
-                  FLUID_EASE,
-                  focusRing,
-                  isCompactDock ? "h-[48px] px-1" : "h-[52px] px-0.5",
-                  tab.active
-                    ? onLightBottom ? "text-panel-foreground" : "text-primary"
-                    : onLightBottom
-                      ? "text-panel-foreground/80 hover:bg-black/5 hover:text-panel-foreground"
-                      : "text-white/80 hover:bg-white/8 hover:text-white"
-                )}
-              >
-                {tab.active && (
-                  <motion.span
-                    layoutId="mobile-dock-active-pill"
-                    transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
-                    className={cn("absolute inset-0 -z-10 rounded-full", onLightBottom ? "bg-black/10" : "bg-white/12")}
-                  />
-                )}
+          {tabs.map((tab) => (
+            <Link
+              key={tab.ariaLabel}
+              href={tab.href}
+              aria-label={tab.ariaLabel}
+              aria-current={tab.active ? "page" : undefined}
+              onClick={tab.onClick}
+              className={cn(
+                "relative z-0 flex flex-col items-center justify-center rounded-full transition-[height,padding,color] focus-visible:outline-none focus-visible:ring-2",
+                FLUID_EASE,
+                focusRing,
+                isCompactDock ? "h-[48px] px-1" : "h-[52px] px-0.5",
+                tab.active
+                  ? onLightBottom ? "text-panel-foreground" : "text-primary"
+                  : onLightBottom
+                    ? "text-panel-foreground/80 hover:bg-black/5 hover:text-panel-foreground"
+                    : "text-white/80 hover:bg-white/8 hover:text-white"
+              )}
+            >
+              {tab.active && (
                 <motion.span
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
-                  className="flex flex-col items-center justify-center"
+                  layoutId="mobile-dock-active-pill"
+                  transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
+                  className={cn("absolute inset-0 -z-10 rounded-full", onLightBottom ? "bg-black/10" : "bg-white/12")}
+                />
+              )}
+              <motion.span
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+                className="flex flex-col items-center justify-center"
+              >
+                {tab.icon}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "grid overflow-hidden transition-[grid-template-rows,opacity,transform]",
+                    FLUID_EASE,
+                    isCompactDock ? "grid-rows-[0fr] translate-y-1 opacity-0" : "grid-rows-[1fr] translate-y-0 opacity-100"
+                  )}
                 >
-                  <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden />
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "grid overflow-hidden transition-[grid-template-rows,opacity,transform]",
-                      FLUID_EASE,
-                      isCompactDock ? "grid-rows-[0fr] translate-y-1 opacity-0" : "grid-rows-[1fr] translate-y-0 opacity-100"
-                    )}
-                  >
-                    <span className="min-h-0 overflow-hidden">
-                      <span className="block pt-0.5 font-mono text-[9.5px] min-[360px]:text-[10.5px] font-medium leading-none tracking-normal">
-                        {tab.label}
-                      </span>
+                  <span className="min-h-0 overflow-hidden">
+                    <span className="block pt-0.5 font-mono text-[9.5px] min-[360px]:text-[10.5px] font-medium leading-none tracking-normal">
+                      {tab.label}
                     </span>
                   </span>
-                </motion.span>
-              </Link>
-            );
-          })}
+                </span>
+              </motion.span>
+            </Link>
+          ))}
         </nav>
       </DockIsland>
 

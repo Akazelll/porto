@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { FLUID_EASE, type NavItem } from "./navItems";
 
 export function NavbarLogo({
@@ -17,18 +18,16 @@ export function NavbarLogo({
   return (
     <Link
       href="/"
+      aria-label="Adam Raga - Home"
       onClick={onClick}
       className={cn(
-        "flex min-h-[44px] md:min-h-0 items-center gap-1.5 whitespace-nowrap font-display text-lg font-bold tracking-tight transition-[padding,color]",
+        "flex min-h-[44px] min-w-[44px] md:min-h-[36px] md:min-w-[36px] items-center justify-center rounded-full transition-[padding,transform] focus-visible:outline-none focus-visible:ring-2",
         FLUID_EASE,
-        isCompactTop ? "px-3 md:px-3 lg:px-5" : "px-5 md:px-3 lg:px-5",
-        onLight ? "text-panel-foreground" : "text-white hover:text-primary"
+        onLight ? "focus-visible:ring-panel-foreground" : "focus-visible:ring-primary",
+        isCompactTop ? "px-2.5 md:px-3 lg:px-4" : "px-3 md:px-3 lg:px-5"
       )}
     >
-      <svg viewBox="0 0 24 24" aria-hidden className={cn("h-4 w-4", onLight ? "fill-panel-foreground" : "fill-primary")}>
-        <path d="M12 0c.95 6.4 4.65 10.5 12 12-7.35 1.5-11.05 5.6-12 12-.95-6.4-4.65-10.5-12-12C7.35 10.5 11.05 6.4 12 0Z" />
-      </svg>
-      Raga<span className={onLight ? "text-panel-foreground" : "text-primary"}>.</span>
+      <BrandLogo onLight={onLight} className="h-7 w-7 transition-transform duration-200 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100" />
     </Link>
   );
 }
