@@ -21,7 +21,10 @@ export default function NotFound() {
           interactive
           material="regular"
           appearance="dark"
-          className="mt-2 px-7 py-3 text-sm font-semibold text-primary border border-primary/30 hover:border-primary/60 shadow-[0_4px_24px_rgba(0,229,255,0.15)]"
+          refraction={22}
+          blur={0.6}
+          dispersion={0.18}
+          className="mt-2 px-7 py-3 text-sm font-semibold text-primary shadow-[0_6px_26px_rgba(0,229,255,0.16)] focus-visible:ring-primary/70"
         >
           <Link href="/">
             <ArrowLeft className="mr-2 h-4 w-4" />

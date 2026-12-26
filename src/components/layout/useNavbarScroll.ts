@@ -68,10 +68,7 @@ export function useNavbarScroll(
       const scrollPosition = y + 180;
       let currentSection = "";
       for (const { id, el } of sections) {
-        if (scrollPosition >= el.offsetTop && scrollPosition < el.offsetTop + el.clientHeight) {
-          currentSection = id;
-          break;
-        }
+        if (scrollPosition >= el.offsetTop) currentSection = id;
       }
       setActiveSection((prev) => (prev === currentSection ? prev : currentSection));
 

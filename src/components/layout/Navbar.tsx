@@ -24,6 +24,8 @@ export function Navbar() {
   );
 
   const isCompactTop = isScrolledDown && !isMenuOpen;
+  // Require both top & bottom bands to be light when expanded so a thin marquee never flips a dark drawer to light ink
+  const effectiveOnLight = isMenuOpen ? onLight && onLightBottom : onLight;
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
@@ -34,20 +36,22 @@ export function Navbar() {
       <header className="fixed inset-x-0 top-0 z-50 flex items-start justify-center pointer-events-none px-4 pt-2.5">
         <LiquidGlass
           material="regular"
-          appearance={onLight ? "light" : "dark"}
-          refraction={18}
-          blur={1.5}
+          appearance={effectiveOnLight ? "light" : "dark"}
+          refraction={isMenuOpen ? 6 : 24}
+          blur={isMenuOpen ? 10 : 0.6}
+          fallbackBlur={isMenuOpen ? 22 : 11}
+          dispersion={isMenuOpen ? 0 : 0.18}
           mode="auto"
           interactive={false}
           className={cn(
-            "pointer-events-auto !rounded-[32px] md:!rounded-full px-2 py-1 transition-[width,color,background-color,border-color,box-shadow]",
+            "pointer-events-auto !rounded-[32px] md:!rounded-full px-2 py-1 transition-[width,color,background-color,box-shadow]",
             FLUID_EASE,
             isCompactTop
               ? "w-[calc(100vw-4.5rem)] md:w-[min(56rem,calc(100vw-2rem))]"
               : "w-[calc(100vw-2rem)] md:w-[min(68rem,calc(100vw-2rem))]",
-            onLight
-              ? "border border-black/10 shadow-[0_8px_30px_rgb(0,0,0,0.06)]"
-              : "border border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.25)]"
+            effectiveOnLight
+              ? "shadow-[0_6px_22px_rgba(16,20,24,0.07)]"
+              : "shadow-[0_10px_32px_rgba(0,0,0,0.42)]"
           )}
         >
           <nav aria-label="Main navigation" className="relative flex w-full flex-col md:flex-row md:items-center md:justify-between">
@@ -82,7 +86,7 @@ export function Navbar() {
             <NavbarMobileDrawer
               isMenuOpen={isMenuOpen}
               isCompactTop={isCompactTop}
-              onLight={onLight}
+              onLight={effectiveOnLight}
               activeSection={activeSection}
               prefersReducedMotion={prefersReducedMotion}
               toggleRef={toggleRef}

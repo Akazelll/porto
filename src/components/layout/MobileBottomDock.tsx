@@ -33,17 +33,18 @@ function DockIsland({
     <LiquidGlass
       material="regular"
       appearance={onLightBottom ? "light" : "dark"}
-      refraction={18}
-      blur={1.5}
+      refraction={24}
+      blur={0.6}
+      dispersion={0.2}
       mode="auto"
       interactive={false}
       className={cn(
-        "pointer-events-auto !rounded-full transition-[padding,color,background-color,border-color,box-shadow]",
+        "pointer-events-auto !rounded-full transition-[padding,color,background-color,box-shadow]",
         FLUID_EASE,
         isCompactDock ? "p-1" : "p-1.5",
         onLightBottom
-          ? "border border-black/10 shadow-[0_8px_30px_rgb(0,0,0,0.08)]"
-          : "border border-white/15 shadow-[0_12px_32px_rgb(0,0,0,0.45)]"
+          ? "shadow-[0_10px_30px_rgba(16,20,24,0.12)]"
+          : "shadow-[0_12px_34px_rgba(0,0,0,0.48)]"
       )}
     >
       {children}
@@ -136,7 +137,7 @@ export function MobileBottomDock({
                 <motion.span
                   layoutId="mobile-dock-active-pill"
                   transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
-                  className={cn("absolute inset-0 -z-10 rounded-full", onLightBottom ? "bg-black/10" : "bg-white/12")}
+                  className={cn("absolute inset-0.5 -z-10 rounded-full", onLightBottom ? "bg-black/10" : "bg-white/12")}
                 />
               )}
               <motion.span

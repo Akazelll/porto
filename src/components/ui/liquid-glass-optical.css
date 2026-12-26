@@ -1,0 +1,156 @@
+/* Pure GPU Apple Tahoe optical liquid glass layers (shared across WebKit frost & Chromium resize) */
+
+.lg-optical-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.lg-optical-body[data-optical-appearance="dark"][data-optical-material="regular"] {
+  background: var(
+    --lg-tint-bg,
+    linear-gradient(
+      168deg,
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(10, 14, 22, 0.48) 32%,
+      rgba(10, 14, 22, 0.52) 76%,
+      rgba(0, 229, 255, 0.08) 100%
+    )
+  );
+}
+
+.lg-optical-body[data-optical-appearance="light"][data-optical-material="regular"] {
+  background: var(
+    --lg-tint-bg,
+    linear-gradient(
+      168deg,
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(244, 246, 249, 0.36) 44%,
+      rgba(255, 255, 255, 0.46) 100%
+    )
+  );
+}
+
+.lg-optical-body[data-optical-appearance="dark"][data-optical-material="clear"] {
+  background: var(
+    --lg-tint-bg,
+    linear-gradient(
+      168deg,
+      rgba(255, 255, 255, 0.10) 0%,
+      rgba(10, 14, 20, 0.14) 55%,
+      rgba(255, 255, 255, 0.05) 100%
+    )
+  );
+}
+
+.lg-optical-body[data-optical-appearance="light"][data-optical-material="clear"] {
+  background: var(
+    --lg-tint-bg,
+    linear-gradient(
+      168deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0.12) 55%,
+      rgba(255, 255, 255, 0.24) 100%
+    )
+  );
+}
+
+.lg-optical-caustic[data-optical-appearance="dark"] {
+  background-image:
+    radial-gradient(120% 85% at 18% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 56%),
+    radial-gradient(100% 80% at 88% 100%, rgba(0, 229, 255, 0.15) 0%, transparent 58%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 1px rgba(0, 229, 255, 0.18),
+    inset 0 8px 16px -10px rgba(255, 255, 255, 0.18),
+    inset 0 -10px 18px -12px rgba(0, 229, 255, 0.16);
+}
+
+.lg-optical-caustic[data-optical-appearance="light"] {
+  background-image:
+    radial-gradient(120% 85% at 18% 0%, rgba(255, 255, 255, 0.72) 0%, transparent 56%),
+    radial-gradient(100% 80% at 88% 100%, rgba(14, 116, 144, 0.10) 0%, transparent 58%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.62),
+    inset 0 0 0 0.5px rgba(16, 20, 24, 0.10),
+    inset 0 10px 18px -12px rgba(255, 255, 255, 0.78),
+    inset 0 -10px 18px -12px rgba(16, 20, 24, 0.08);
+}
+
+/* Lighter meniscus accent when SVG displacement + baked overlay are active on Chromium */
+.lg-optical-caustic[data-optical-state="refract"][data-optical-appearance="dark"] {
+  background-image:
+    radial-gradient(110% 75% at 16% 0%, rgba(255, 255, 255, 0.14) 0%, transparent 54%),
+    radial-gradient(95% 70% at 90% 100%, rgba(0, 229, 255, 0.12) 0%, transparent 56%),
+    linear-gradient(168deg, rgba(10, 14, 22, 0.36) 0%, rgba(10, 14, 22, 0.46) 55%, rgba(10, 14, 22, 0.48) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 229, 255, 0.12),
+    inset 0 8px 14px -10px rgba(255, 255, 255, 0.12);
+}
+
+.lg-optical-caustic[data-optical-state="refract"][data-optical-appearance="light"] {
+  background-image:
+    radial-gradient(110% 75% at 16% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 54%),
+    radial-gradient(95% 70% at 90% 100%, rgba(14, 116, 144, 0.06) 0%, transparent 56%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(16, 20, 24, 0.08);
+}
+
+.lg-optical-rim {
+  padding: 1.5px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.lg-optical-rim[data-optical-appearance="dark"] {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.16) 24%,
+    rgba(165, 243, 252, 0.08) 50%,
+    rgba(0, 229, 255, 0.28) 78%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+}
+
+.lg-optical-rim[data-optical-appearance="light"] {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.56) 28%,
+    rgba(16, 20, 24, 0.16) 54%,
+    rgba(14, 116, 144, 0.24) 78%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .lg-optical-body[data-optical-appearance="dark"] {
+    background: #141920;
+  }
+  .lg-optical-body[data-optical-appearance="light"] {
+    background: #f2f2f0;
+  }
+  .lg-optical-caustic {
+    background-image: none;
+    box-shadow: none;
+  }
+  .lg-optical-rim[data-optical-appearance="dark"] {
+    background: rgba(255, 255, 255, 0.20);
+  }
+  .lg-optical-rim[data-optical-appearance="light"] {
+    background: rgba(16, 20, 24, 0.18);
+  }
+}

@@ -1,12 +1,12 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { Mail, Send, Github, Linkedin } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
 
+import { LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,7 +15,6 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 
 export function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
-  const reduceMotion = useReducedMotion();
 
   const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -116,16 +115,19 @@ export function ContactForm() {
                   className="rounded-xl border-border/60 bg-card focus-visible:border-primary focus-visible:ring-primary/20"
                 />
               </div>
-              <motion.button
+              <LiquidGlassButton
                 type="submit"
-                whileHover={reduceMotion ? undefined : { y: -2 }}
-                whileTap={reduceMotion ? undefined : { scale: 0.985 }}
-                transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                className="glass-card inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full !border-primary/40 px-6 py-3.5 text-sm font-semibold text-primary transition-colors duration-200 hover:!border-primary/70 hover:bg-primary/10 active:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 motion-reduce:transition-none"
+                interactive
+                material="regular"
+                appearance="dark"
+                refraction={22}
+                blur={0.6}
+                dispersion={0.18}
+                className="min-h-12 w-full rounded-full px-6 py-3.5 text-sm font-semibold text-primary shadow-[0_8px_28px_rgba(0,229,255,0.14)] focus-visible:ring-primary/70"
               >
                 <Send className="h-4 w-4" aria-hidden />
                 Send Message
-              </motion.button>
+              </LiquidGlassButton>
             </form>
           </ScrollReveal>
 

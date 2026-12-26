@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "../components/ui/liquid-glass-optical.css";
 
 /* inert: no .dark class is ever applied; kept so shadcn dark: utilities stay dead code */
 @custom-variant dark (&:is(.dark *));

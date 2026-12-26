@@ -146,7 +146,10 @@ export function HeroSection({ repoCount }: { repoCount: number | null }) {
                       interactive
                       material="regular"
                       appearance="dark"
-                      className="border border-white/20 px-7 py-3 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(0,0,0,0.35)]"
+                      refraction={22}
+                      blur={0.6}
+                      dispersion={0.18}
+                      className="px-7 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,0.4)] focus-visible:ring-primary/70"
                     >
                       <Link href="/projects">View Projects</Link>
                     </LiquidGlassButton>
@@ -155,7 +158,10 @@ export function HeroSection({ repoCount }: { repoCount: number | null }) {
                       interactive
                       material="clear"
                       appearance="light"
-                      className="border border-black/10 px-7 py-3 text-sm font-semibold text-panel-foreground hover:bg-black/5"
+                      refraction={22}
+                      blur={0.6}
+                      dispersion={0.18}
+                      className="px-7 py-3 text-sm font-semibold text-panel-foreground shadow-[0_8px_24px_rgba(16,20,24,0.12)] focus-visible:ring-panel-foreground"
                     >
                       <Link href="/#contact">Let&apos;s Collaborate</Link>
                     </LiquidGlassButton>

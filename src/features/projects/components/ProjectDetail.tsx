@@ -69,7 +69,10 @@ export function ProjectDetail({
                       interactive
                       material="regular"
                       appearance="dark"
-                      className="w-full justify-start rounded-xl px-4 py-3 text-sm font-semibold text-primary border border-primary/30 hover:border-primary/60 shadow-[0_4px_20px_rgba(0,229,255,0.12)]"
+                      refraction={22}
+                      blur={0.6}
+                      dispersion={0.18}
+                      className="w-full justify-start rounded-xl px-4 py-3 text-sm font-semibold text-primary shadow-[0_6px_24px_rgba(0,229,255,0.16)] focus-visible:ring-primary/70"
                     >
                       <Link href={project.liveLink} target="_blank" rel="noopener noreferrer">
                         <ExternalLink className="mr-2 h-4 w-4" />

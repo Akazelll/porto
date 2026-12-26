@@ -106,8 +106,8 @@ export function NavbarMobileDrawer({
               : { duration: isMenuOpen ? 0.28 : 0.16, ease: [0.22, 1, 0.36, 1] }
           }
           className={cn(
-            "mx-3 flex max-h-[calc(100dvh-7rem)] flex-col items-center gap-1 overflow-y-auto border-t pt-2 pb-3",
-            onLight ? "border-black/10" : "border-white/10"
+            "mx-3 flex max-h-[calc(100dvh-7rem)] flex-col items-center gap-1 overflow-y-auto rounded-2xl border-t pt-2 pb-3",
+            onLight ? "border-black/10 bg-panel/45" : "border-white/10 bg-[#0a0e12]/45"
           )}
         >
           {navigationItems.map((item, index) => {

@@ -2,6 +2,11 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import {
+  detectGlassEngine,
+  LiquidGlassOpticalLayers,
+  resolveGlassBackdrop,
+} from "./liquid-glass-layers";
 
 const POSITION = new Set(["static", "fixed", "absolute", "relative", "sticky"]);
 
@@ -118,52 +123,19 @@ const glassButtonVariants = cva(
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
-let detectedEngine: GlassEngine | null = null;
-let cachedUA: string | null = null;
-
-/** Chromium renders SVG filters in backdrop-filter; the others frost.
- * Chrome's UA contains "Safari/", so Safari is detected by NOT having any
- * Chromium token — never by the presence of "Safari" alone. */
-export function detectEngine(): GlassEngine {
-  if (typeof navigator === "undefined") return "webkit";
-  const ua = navigator.userAgent;
-  if (detectedEngine && cachedUA === ua) return detectedEngine;
-  cachedUA = ua;
-  detectedMode = null;
-  if (/Firefox\//.test(ua)) {
-    detectedEngine = "gecko";
-    return detectedEngine;
-  }
-  if (/iPhone|iPad|iPod/.test(ua)) {
-    detectedEngine = "webkit";
-    return detectedEngine;
-  }
-  const brands = (
-    navigator as Navigator & { userAgentData?: { brands?: { brand: string }[] } }
-  ).userAgentData?.brands;
-  if (brands && brands.length) {
-    const chromium = brands.some((b) =>
-      /Chromium|Google Chrome|Microsoft Edge/i.test(b.brand)
-    );
-    detectedEngine = chromium ? "chromium" : "webkit";
-    return detectedEngine;
-  }
-  // userAgentData is missing on non-secure origins; fall back to the UA.
-  const chromium =
-    /(Chrome|Chromium|Edg|SamsungBrowser)\/\d+/.test(ua) && !/Firefox\//.test(ua);
-  detectedEngine = chromium ? "chromium" : "webkit";
-  return detectedEngine;
-}
-
+let modeCachedUA: string | null = null;
 let detectedMode: "refract" | "frost" | null = null;
+
+/** Chromium renders SVG filters in backdrop-filter; the others frost. */
+export function detectEngine(): GlassEngine {
+  return detectGlassEngine();
+}
 
 function detectMode(): "refract" | "frost" {
   const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
-  if (detectedMode && cachedUA === ua) return detectedMode;
-  // auto genuinely tries refraction: only a definitively non-Chromium
-  // engine frosts. If map generation then fails per element, that element
-  // degrades to frost on its own (field === "" path).
-  detectedMode = detectEngine() === "chromium" ? "refract" : "frost";
+  if (detectedMode && modeCachedUA === ua) return detectedMode;
+  modeCachedUA = ua;
+  detectedMode = detectGlassEngine() === "chromium" ? "refract" : "frost";
   return detectedMode;
 }
 
@@ -282,11 +254,9 @@ const MATERIALS = {
     dark: { shadowLift: 0.15, highlightRolloff: 0.2 },
   },
   regular: {
-    // Tuned down from the reference (7.33 / 23 / 21.8): same construction,
-    // less milk — content stays readable through the frost.
-    blur: 4.5,
-    light: { fillSigma: 15, fillOpacity: 0.34, tone: [0.36, 0.67, -0.1113, 1.1031] as const },
-    dark: { fillSigma: 14, fillOpacity: 0.65, tone: [0.105, 0.83, -0.2091, 1.0648] as const },
+    blur: 2.2,
+    light: { fillSigma: 7, fillOpacity: 0.22, tone: [0.22, 0.78, -0.06, 1.32] as const },
+    dark: { fillSigma: 7, fillOpacity: 0.48, tone: [0.06, 0.72, -0.06, 1.38] as const },
   },
 } as const;
 
@@ -789,7 +759,8 @@ interface PlaneOptions {
 }
 
 function fieldURL(w: number, h: number, radius: number, o: PlaneOptions): string {
-  return remember(fieldCache, `${w}x${h}r${radius}b${o.bezel}`, () => {
+  const dpr = Math.round(pixelScale(w, h) * 10);
+  return remember(fieldCache, `${w}x${h}r${radius}b${o.bezel}s${dpr}`, () => {
     if (capsuleShape(w, h, radius)) {
       const baked = capsuleBake(h, radius, o);
       if (baked.field) return slicedURLs(baked, w, h).field;
@@ -799,7 +770,8 @@ function fieldURL(w: number, h: number, radius: number, o: PlaneOptions): string
 }
 
 function overlayURL(w: number, h: number, radius: number, o: PlaneOptions): string {
-  return remember(overlayCache, `${w}x${h}r${radius}${o.dark ? "d" : "l"}${o.tint ?? ""}`, () => {
+  const dpr = Math.round(pixelScale(w, h) * 10);
+  return remember(overlayCache, `${w}x${h}r${radius}${o.dark ? "d" : "l"}${o.tint ?? ""}s${dpr}`, () => {
     if (capsuleShape(w, h, radius)) {
       const baked = capsuleBake(h, radius, o);
       if (baked.overlay) return slicedURLs(baked, w, h).overlay;
@@ -809,7 +781,8 @@ function overlayURL(w: number, h: number, radius: number, o: PlaneOptions): stri
 }
 
 function capsuleBake(h: number, radius: number, o: PlaneOptions): MapCanvases {
-  const key = `bake|h${h}|r${radius}|${o.dark ? "d" : "l"}|${o.tint ?? ""}`;
+  const dpr = Math.round(pixelScale(h * 3, h) * 10);
+  const key = `bake|h${h}|r${radius}|${o.dark ? "d" : "l"}|${o.tint ?? ""}|s${dpr}`;
   let baked = bakeCache.get(key);
   if (!baked) {
     // Overlay tint/dark matter, field only geometry; bake once with both.
@@ -1353,7 +1326,7 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
       resizeTimer = setTimeout(() => {
         resizeTimer = undefined;
         measure();
-      }, 120);
+      }, 60);
     });
     measure();
     observer.observe(lens);
@@ -1376,17 +1349,18 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
   const refracting = mode === "refract" && map !== null && map.field !== "";
   const spec = material === "regular" ? (dark ? MATERIALS.regular.dark : MATERIALS.regular.light) : null;
 
-  // Fallback tone; the overlay plane still paints the rim everywhere.
-  // Dark appearance darkens the fallback so the two are visibly distinct.
-  const cssTone = `saturate(${saturation}) brightness(${dark ? brightness * 0.88 : brightness})`;
-  const engineBlur =
-    engine === "webkit" ? Math.min(fallbackBlur, 16) : fallbackBlur;
   const activeFilterId = resizing && resizeFilterId ? resizeFilterId : map?.filterId;
-  const backdrop = refracting && activeFilterId
-    ? `url(#${activeFilterId})${blur > 0 ? ` blur(${blur}px)` : ""}`
-    : material === "regular"
-      ? `blur(${Math.max(2, engineBlur * 0.5)}px) ${cssTone}`
-      : `blur(${engineBlur}px) ${cssTone}`;
+  const backdrop = resolveGlassBackdrop({
+    refracting,
+    activeFilterId,
+    blur,
+    engine,
+    material,
+    dark,
+    fallbackBlur,
+    saturation,
+    brightness,
+  });
 
   // During a fluid frame the glass is smaller than the element: the maps,
   // clip and overlay are built at the spring's size and stretched to fill,
@@ -1398,8 +1372,6 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
 
   const layers = (
     <>
-      {/* Lens: the backdrop, refracted through the field and toned. Clipped
-       * to the same squircle the maps were built from. */}
       <span
         ref={lensRef}
         aria-hidden
@@ -1416,75 +1388,43 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
           transformOrigin: "0 0",
         } as React.CSSProperties}
       />
-      {map ? (
-        <>
-          {/* Overlay plane: exact squircle rim when settled in refract; border-radius specular inset while resizing or in frost */}
-          {resizing || !map.overlay ? (
-            <span
-              aria-hidden
-              style={{
-                position: "absolute",
-                inset: 0,
-                zIndex: -1,
-                borderRadius: "inherit",
-                pointerEvents: "none",
-                boxShadow: dark
-                  ? "inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(255 255 255 / 0.1)"
-                  : "inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -1px 0 rgb(255 255 255 / 0.35)",
-              }}
-            />
-          ) : (
-            <span
-              aria-hidden
-              style={{
-                position: "absolute",
-                inset: -2,
-                zIndex: -1,
-                pointerEvents: "none",
-                backgroundImage: `url(${map.overlay})`,
-                backgroundSize: "100% 100%",
-                backgroundRepeat: "no-repeat",
-                transform: fluidTransform,
-                transformOrigin: "0 0",
-              }}
-            />
-          )}
-          {/* Fills (fallback path; the filter bakes regular when refracting).
-           * Dark appearance gets a veil so light/dark read distinctly. */}
-          {!refracting && (material === "regular" || dark) ? (
-            <span
-              aria-hidden
-              style={{
-                position: "absolute",
-                inset: 0,
-                zIndex: -1,
-                borderRadius: "inherit",
-                pointerEvents: "none",
-                backgroundColor:
-                  material === "regular"
-                    ? tintRGB
-                      ? `rgb(${tintRGB.map((c) => Math.round(c * 255)).join(" ")} / ${spec!.fillOpacity})`
-                      : dark
-                        ? `rgb(16 16 18 / ${spec!.fillOpacity})`
-                        : `rgb(255 255 255 / ${spec!.fillOpacity})`
-                    : "rgb(8 8 10 / 0.16)",
-              }}
-            />
-          ) : null}
-          {refracting && material === "clear" && dark ? (
-            <span
-              aria-hidden
-              style={{
-                position: "absolute",
-                inset: 0,
-                zIndex: -1,
-                borderRadius: "inherit",
-                pointerEvents: "none",
-                backgroundColor: "rgb(8 8 10 / 0.08)",
-              }}
-            />
-          ) : null}
-        </>
+      {refracting && !resizing && map?.overlay ? (
+        <span
+          aria-hidden
+          style={{
+            position: "absolute",
+            inset: -2,
+            zIndex: -1,
+            pointerEvents: "none",
+            backgroundImage: `url(${map.overlay})`,
+            backgroundSize: "100% 100%",
+            backgroundRepeat: "no-repeat",
+            transform: fluidTransform,
+            transformOrigin: "0 0",
+          }}
+        />
+      ) : null}
+      <LiquidGlassOpticalLayers
+        refracting={refracting}
+        resizing={resizing}
+        hasOverlay={Boolean(map?.overlay)}
+        material={material}
+        appearance={appearance}
+        tintRGB={tintRGB}
+        fillOpacity={spec?.fillOpacity}
+      />
+      {refracting && material === "clear" && dark ? (
+        <span
+          aria-hidden
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: -1,
+            borderRadius: "inherit",
+            pointerEvents: "none",
+            backgroundColor: "rgb(8 8 10 / 0.08)",
+          }}
+        />
       ) : null}
       {/* Pointer glow — styles.css: --lg-glow drives position and strength. */}
       {interactive ? (
